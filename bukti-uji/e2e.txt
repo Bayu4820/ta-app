@@ -1,0 +1,36 @@
+# Uji ujung-ke-ujung (tablet → server uji → Postgres) — backend/tests/e2e_api.mjs — 2026-11-26T08:42Z
+# Build produksi app/dist/ta-app.html di Chromium (Playwright), database uji dibangun ulang dari nol
+
+LULUS Setup Tanpa API key: dialog pengaturan muncul 
+LULUS Setup Uji koneksi dengan key salah ditolak 
+LULUS Setup Uji koneksi dengan key benar 
+LULUS Prod Build produksi tanpa panel simulasi 
+LULUS TC-X1 PIN salah ditolak di layar 
+LULUS TC-X1 Login TA-1 lewat API 
+LULUS TC-X3 ID perangkat unik per tablet tercatat di server — TAB-1C23EB8C
+LULUS TC-S1 Auto-save tersinkron ke server — Tersinkron
+LULUS TC-F4 Isi di DB: ID library & U-2 dihitung server — {"c":"C-02","u2":"30%","fr":60}
+LULUS TC-S2 WiFi putus: data tersimpan lokal, status terlihat — Mencoba sync lagi (1)
+LULUS TC-X5 Logout diblokir selama ada draft belum sync 
+LULUS TC-S2 Online lagi: tersinkron tanpa kehilangan — Tersinkron
+LULUS TC-S2 Isian offline sampai di DB, tanpa duplikat versi 
+LULUS TC-V1 Final Candidate di DB 
+LULUS TC-G8 Layar persetujuan: OK nonaktif sebelum semua dicentang 
+LULUS TC-G5b N8N sukses tapi DB tidak tertulis → terdeteksi "sync incomplete" — v1 disetujui client. Tersimpan lokal, dikirim ke DB PBC via N8N… | Sync incomplete terdeteksi — akan dikirim ulang.
+LULUS TC-G5b Dikirim ulang → tersinkron 
+LULUS TC-G1 Signed di DB + persetujuan (versi teks, ID sesi, TA) tercatat 
+LULUS TC-G4 discovery_final = isi Signed, satu record 
+LULUS TC-G7 Waktu + perangkat persetujuan tercatat 
+LULUS TC-G5a 503 berulang → retry otomatis, lalu tersinkron — Mencoba sync lagi (1)
+LULUS TC-V2 Versi v2 Draft dibuat, v1 tetap Signed 
+LULUS TC-X4 Tablet baru menampilkan sesi yang sudah sync 
+LULUS TC-X3 Tablet 1 terkunci karena login di tablet lain 
+LULUS Konsol Owner melihat sesi dari DB 
+LULUS TC-M1 Metrik dari DB tampil — 0 mnt · 100% · 100% · 0.0 · — · 0
+LULUS TC-A5 Eksekusi hapus data pribadi lewat konsol → tercatat + hash, record & persetujuan tetap 
+LULUS TC-A2 Verifikasi rantai hash dari konsol 
+LULUS Produksi Tab DB staging & Uji aturan tidak ada di build produksi 
+LULUS TC-V3/A2/P8 Aksi terlarang lewat API semua DITOLAK — DITOLAK Isi versi SIGNED immutable — tidak ada jalur untuk mengubahnya, termasuk oleh Eksekutor. Revisi = versi baru + tanda tangan ulang. |
+LULUS Audit Rantai hash di DB utuh 
+ERRORS: none
+HASIL: 31 lulus, 0 gagal dari 31

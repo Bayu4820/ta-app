@@ -1,0 +1,11 @@
+# Uji pemasangan PWA — backend/tests/pwa_check.mjs — 2026-11-26T08:43Z
+
+LULUS Manifest terbaca tanpa error — []
+LULUS Chrome menganggap app bisa dipasang (installable) — []
+LULUS Service worker terdaftar — http://127.0.0.1:8790/
+LULUS Ikon & tema dari manifest 
+LULUS Login lewat webhook saat halaman dikontrol service worker 
+LULUS Tidak ada request webhook di cache browser — jumlah: 0
+LULUS offlineShell=false: app TIDAK terbuka tanpa internet (sesuai A2 §2.2 saat ini) 
+ERRORS: none
+HASIL: 7 lulus, 0 gagal

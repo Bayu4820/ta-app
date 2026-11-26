@@ -1,0 +1,9 @@
+# Draft aman setelah reset PIN — app/tests/reset_pin_draft_aman_browser.py — 2026-11-26T08:44Z
+# Versi simulasi (dist-vercel/index.html), Chromium
+
+outbox saat WiFi mati: 1
+tablet terkunci setelah reset: True
+outbox masih ada: 1
+layar buat PIN: True · outbox: 1
+setelah PIN baru → outbox: 0 · sesi ada di server: True
+errors []

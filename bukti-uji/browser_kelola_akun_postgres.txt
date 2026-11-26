@@ -1,0 +1,32 @@
+# Kelola akun — app/tests/kelola_akun_browser.py — 2026-11-26T08:45Z
+# Build produksi lewat server uji → Postgres asli (database baru di-reset)
+
+LULUS Tambah TA: PIN awal 6 angka tampil 
+LULUS ID disimpan huruf kecil 
+LULUS Akun baru tampil dengan status belum buat PIN pribadi 
+LULUS ID ganda ditolak di form 
+LULUS Pratinjau impor menandai 4 baris bermasalah (ID ganda 2, spasi, sudah dipakai) 
+LULUS Impor dengan baris salah tidak membuat akun 
+LULUS Impor 3 akun: 3 PIN awal unik 
+LULUS Nama dengan koma (dalam tanda kutip) terbaca utuh 
+LULUS Daftar PIN bisa diunduh (CSV) 
+LULUS Pencarian akun menyaring daftar 
+LULUS Audit log mencatat AKUN_DIBUAT tanpa PIN 
+LULUS Login pertama: layar Buat PIN pribadi 
+LULUS Belum ada daftar sesi sebelum PIN diganti 
+LULUS PIN berurutan ditolak 
+LULUS Ulangi PIN tidak sama ditolak 
+LULUS PIN pribadi tersimpan → masuk daftar sesi 
+LULUS PIN awal tidak berlaku lagi 
+LULUS PIN pribadi berlaku 
+LULUS Ganti PIN sukarela berhasil 
+LULUS PIN salah 5× → terkunci 
+LULUS Saat terkunci, PIN benar pun ditolak 
+LULUS Konsol menandai akun terkunci 
+LULUS Reset PIN: PIN awal baru tampil 
+LULUS Setelah reset: login PIN baru → wajib buat PIN pribadi 
+LULUS Reviewer: tanpa tombol Tambah/Impor/Reset 
+LULUS Akun staging lama (ta1) tetap login normal 
+LULUS Tidak ada error JavaScript 
+
+27/27 lulus

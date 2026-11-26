@@ -1,0 +1,158 @@
+# Uji C1 (SQL) — backend/tests/c1_tests.sql — 2026-11-26T08:41Z
+# Postgres 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1), database uji pbc_staging (dibangun ulang dari nol)
+
+ no  |   tc   | hasil |                                      cek                                       
+-----+--------+-------+--------------------------------------------------------------------------------
+   1 | TC-X1  | LULUS | Tanpa token → 401
+   2 | TC-X1  | LULUS | PIN salah → 401
+   3 | TC-F1  | LULUS | Common Header 12 field (11 W, 1 P)
+   4 | TC-F1  | LULUS | Flow 1 = 13 (10+3) termasuk U-1/U-2
+   5 | TC-F1  | LULUS | Flow 2 = 11 (11+0)
+   6 | TC-F1  | LULUS | Flow 3 = 17 (13+4)
+   7 | TC-F1  | LULUS | Flow 4 Tahap 1/2/3 = 5/6/2 (U-1 di Tahap 1)
+   8 | TC-F3  | LULUS | Library: 12 event, 10 program, 15 challenge, 6 archetype
+   9 | TC-F9  | LULUS | Buat sesi baru
+  10 | TC-F6  | LULUS | Auto-save dengan Wajib kosong tetap berhasil
+  11 | TC-F6  | LULUS | Promote dengan Wajib kosong ditolak + menyebut field
+  12 | TC-F10 | LULUS | Ubah Flow setelah ada isian → ditolak 409
+  13 | TC-F10 | LULUS | Flow di DB tetap 3
+  14 | TC-F2  | LULUS | U-1 di luar 40–80% ditolak
+  15 | TC-F4  | LULUS | ID library tak dikenal ditolak
+  16 | TC-F13 | LULUS | Program Pillar di luar 5 nilai ditolak
+  17 | TC-F13 | LULUS | Slider Fun vs Reflection di luar 0–100 ditolak
+  18 | TC-F11 | LULUS | Country "Lainnya" tanpa teks = belum terisi
+  19 | TC-F11 | LULUS | Country "Lainnya" + teks bebas tersimpan & terisi
+  20 | TC-F2  | LULUS | U-2 dihitung server = 100 − U-1
+  21 | TC-F2  | LULUS | U-2 kiriman tablet diabaikan, tetap 100 − U-1
+  22 | TC-F4  | LULUS | Challenge tersimpan sebagai ID, bukan teks
+  23 | TC-F12 | LULUS | Challenge ID & elaborasi tersimpan terpisah
+  24 | TC-F14 | LULUS | Signature Modules kosong tidak memblokir
+  25 | TC-F5  | LULUS | Flow 4: Tahap 2 & 3 tidak memblokir promote
+  26 | TC-F3  | LULUS | Flow 4 archetype multi-pilih berurutan diterima
+  27 | TC-V1  | LULUS | Owner tidak bisa memicu Draft → FC
+  28 | TC-V1  | LULUS | Persetujuan client pada Draft ditolak
+  29 | TC-V2  | LULUS | Revisi 1 (v2)
+  30 | TC-V2  | LULUS | Isi v2 boleh diubah
+  31 | TC-V1  | LULUS | Draft → FC oleh TA
+  32 | TC-V1  | LULUS | Isi FC terkunci: perubahan jadi versi Draft terpisah, FC tidak berubah
+  33 | TC-V2  | LULUS | Semua versi lama utuh (v1 data asli, v2 budget 10–20)
+  34 | TC-V2  | LULUS | Versi aktif = v3 (FC)
+  35 | TC-G8  | LULUS | Teks consent aktif tersedia lewat API (versi + 3 pernyataan)
+  36 | TC-G8  | LULUS | Belum semua pernyataan dicentang → ditolak
+  37 | TC-G8  | LULUS | Jumlah centang tidak sesuai teks → ditolak
+  38 | TC-G8  | LULUS | Versi teks consent tidak dikenal → ditolak
+  39 | TC-G4  | LULUS | Isi yang disetujui ≠ isi server ditolak
+  40 | TC-G8  | LULUS | Persetujuan yang ditolak tidak pernah jadi Signed
+  41 | TC-G1  | LULUS | Semua dicentang + OK → Signed
+  42 | TC-G5c | LULUS | Kirim ulang request persetujuan yang sama → dedup
+  43 | TC-G5c | LULUS | Satu record discovery_final per sesi-versi
+  44 | TC-G4  | LULUS | discovery_final berisi persis isi versi Signed
+  45 | TC-G7  | LULUS | Tersimpan: waktu, versi teks, ID sesi, TA yang bertugas, perangkat
+  46 | TC-G3  | LULUS | Hash isi + versi consent tercatat di audit log
+  47 | TC-G7  | LULUS | Tidak ada nama/gambar client yang disimpan
+  48 | TC-G8  | LULUS | Teks consent yang sudah ada tidak bisa diubah (harus versi baru)
+  49 | TC-G5b | LULUS | status: key yang belum diproses = applied false
+  50 | TC-G5b | LULUS | status: key sign = applied true
+  51 | TC-V3  | LULUS | saveDraft ke versi Signed ditolak
+  52 | TC-V3  | LULUS | UPDATE langsung ke Signed (sebagai superuser) diblokir trigger
+  53 | TC-G2  | LULUS | Isi Signed tetap utuh
+  54 | TC-V4  | LULUS | Selama revisi belum disetujui client, v3 tetap Signed
+  55 | TC-G8  | LULUS | Teks consent baru aktif tanpa ubah kode
+  56 | TC-V4  | LULUS | Persetujuan ulang versi baru (teks consent baru)
+  57 | TC-V4  | LULUS | v3 → Superseded, tetap di DB
+  58 | TC-V5  | LULUS | Log state: siapa, kapan, dari → ke
+  59 | TC-P2  | LULUS | TA soft delete Signed ditolak
+  60 | TC-P2  | LULUS | Flag tanpa alasan ditolak
+  61 | TC-P2  | LULUS | Flag dengan alasan berhasil
+  62 | TC-P10 | LULUS | TA ubah state manual ditolak
+  63 | TC-P7  | LULUS | Hard delete oleh TA tidak tersedia
+  64 | TC-P11 | LULUS | TA ubah Deal Owner ditolak
+  65 | TC-P11 | LULUS | Owner ubah Deal Owner + log
+  66 | TC-S4  | LULUS | TA-2 tidak bisa membaca sesi TA-1
+  67 | TC-S4  | LULUS | TA-2 tidak bisa menyimpan ke sesi TA-1
+  68 | TC-P4  | LULUS | Hide from my list: status tidak berubah, Reviewer tetap melihat
+  69 | TC-P6  | LULUS | Reviewer arsipkan ditolak
+  70 | TC-P6  | LULUS | Reviewer catat permintaan privasi ditolak
+  71 | TC-P1  | LULUS | TA soft delete Draft miliknya + log
+  72 | TC-A3  | LULUS | Record diarsipkan tetap dihitung di metrik
+  73 | TC-P5  | LULUS | Owner arsipkan Signed dengan alasan + log
+  74 | TC-P8  | LULUS | Eksekutor eksekusi tanpa approval Owner ditolak
+  75 | TC-P8  | LULUS | Owner tidak bisa mengeksekusi sendiri
+  76 | TC-A5  | LULUS | Dengan approval Owner: eksekusi berhasil
+  77 | TC-A5  | LULUS | Persetujuan (versi teks, waktu, TA) tetap tercatat — tidak berisi data pribadi
+  78 | TC-A5  | LULUS | Hash isi tercatat di audit log
+  79 | TC-A5  | LULUS | Data Perusahaan termasuk Deal Name tetap
+  80 | TC-A5  | LULUS | Record tetap dihitung di metrik
+  81 | TC-A6  | LULUS | Hard delete seluruh record dengan approval Owner saja → ditolak
+  82 | TC-A6  | LULUS | Dengan dua otorisasi: berhasil
+  83 | TC-A6  | LULUS | Record, versi, persetujuan, final hilang dari DB aktif
+  84 | TC-A6  | LULUS | Masuk kategori "dihapus atas permintaan client"
+  85 | TC-A4  | LULUS | Flag dari TA tetap dihitung & ditandai
+  86 | TC-A7  | LULUS | Reviewer melihat eksekusi privasi terbaru lewat API
+  87 | TC-A7  | LULUS | View cek mingguan A4 §3.5: keempat poin benar
+  88 | TC-A1  | LULUS | Audit mencatat siapa, kapan, aksi, alasan
+  89 | TC-A1  | LULUS | Penolakan juga tercatat (DITOLAK)
+  90 | TC-A2  | LULUS | DELETE audit log diblokir (juga superuser)
+  91 | TC-A2  | LULUS | UPDATE audit log diblokir (juga superuser)
+  92 | TC-A2  | LULUS | TRUNCATE audit log diblokir
+  93 | TC-A2  | LULUS | Rantai hash audit utuh
+  94 | TC-X3  | LULUS | Login kedua menonaktifkan token tablet pertama
+  95 | TC-X3  | LULUS | Hanya satu token aktif per akun
+  96 | TC-X3  | LULUS | Tidak ada last-write-wins: isian tablet lama jadi versi terpisah
+  97 | TC-X4  | LULUS | Akun dinonaktifkan → token TA berakhir dengan alasan
+  98 | TC-X4  | LULUS | Token kedaluwarsa → 401
+  99 | TC-X4  | LULUS | Tablet baru: draft yang sudah sync tersedia lewat pull
+ 100 | TC-M1  | LULUS | Tingkat finalisasi dihitung manual = sistem
+ 101 | TC-M1  | LULUS | Revisi per final: sesi AAA1 Signed pertama di v3 → 2
+ 102 | TC-X1  | LULUS | Daftar user tanpa PIN untuk tampilan
+ 103 | TC-X1  | LULUS | Daftar user butuh login
+ 104 | TC-M1  | LULUS | Resume lintas hari terhitung
+ 105 | TC-K1  | LULUS | TA tidak bisa membuat akun
+ 106 | TC-K1  | LULUS | Reviewer tidak bisa membuat akun
+ 107 | TC-K1  | LULUS | Owner membuat akun: PIN awal 6 angka dikembalikan sekali
+ 108 | TC-K1  | LULUS | PIN disimpan sebagai hash bcrypt, bukan teks asli
+ 109 | TC-K1  | LULUS | Audit AKUN_DIBUAT tercatat tanpa PIN
+ 110 | TC-K1  | LULUS | ID ganda ditolak
+ 111 | TC-K1  | LULUS | ID dengan spasi ditolak
+ 112 | TC-K1  | LULUS | Nama kosong ditolak
+ 113 | TC-K1  | LULUS | ID huruf besar disimpan huruf kecil
+ 114 | TC-K2  | LULUS | Login pertama: mustChangePin = true
+ 115 | TC-K2  | LULUS | Sebelum ganti PIN: pull ditolak 428
+ 116 | TC-K2  | LULUS | Sebelum ganti PIN: operasi sesi ditolak 428
+ 117 | TC-K2  | LULUS | Sebelum ganti PIN: ping tetap boleh
+ 118 | TC-K2  | LULUS | Ganti PIN: PIN lama salah ditolak
+ 119 | TC-K2  | LULUS | Ganti PIN: 5 angka ditolak
+ 120 | TC-K2  | LULUS | Ganti PIN: angka sama semua ditolak
+ 121 | TC-K2  | LULUS | Ganti PIN: angka berurutan ditolak
+ 122 | TC-K2  | LULUS | Ganti PIN valid berhasil
+ 123 | TC-K2  | LULUS | Setelah ganti PIN: pull & buat sesi berhasil
+ 124 | TC-K2  | LULUS | PIN lama tidak berlaku lagi
+ 125 | TC-K2  | LULUS | PIN baru berlaku
+ 126 | TC-K2  | LULUS | Login tidak peka huruf besar/kecil pada ID
+ 127 | TC-K3  | LULUS | Impor dengan baris bermasalah: ditolak seluruhnya
+ 128 | TC-K3  | LULUS | Laporan kesalahan per baris (nomor baris)
+ 129 | TC-K3  | LULUS | Impor 3 baris valid → 3 akun, PIN awal unik 6 angka, wajib ganti PIN
+ 130 | TC-K3  | LULUS | Impor > 200 baris ditolak
+ 131 | TC-K3  | LULUS | TA tidak bisa impor
+ 132 | TC-K4  | LULUS | 4× PIN salah: belum terkunci
+ 133 | TC-K4  | LULUS | PIN salah ke-5 → terkunci (423)
+ 134 | TC-K4  | LULUS | Selama terkunci, PIN benar pun ditolak
+ 135 | TC-K4  | LULUS | Setelah 15 menit: PIN benar diterima, hitungan direset
+ 136 | TC-K5  | LULUS | Reset PIN: PIN awal baru, kunci dibuka, wajib ganti PIN
+ 137 | TC-K5  | LULUS | Reset PIN: sesi login aktif di tablet diakhiri dengan alasan
+ 138 | TC-K5  | LULUS | Reset PIN: login dengan PIN baru → wajib ganti PIN
+ 139 | TC-K5  | LULUS | Draft TA tetap utuh setelah reset PIN
+ 140 | TC-K5  | LULUS | Reset PIN sendiri ditolak
+ 141 | TC-K5  | LULUS | Reset PIN akun non-TA ditolak
+ 142 | TC-K5  | LULUS | Reviewer tidak bisa reset PIN
+ 143 | TC-K5  | LULUS | Nonaktifkan akun non-TA ditolak
+ 144 | TC-K6  | LULUS | Konsol (Reviewer) melihat status akun
+ 145 | TC-K6  | LULUS | TA hanya melihat nama & peran
+ 146 | TC-K6  | LULUS | Rantai hash audit tetap utuh
+(146 rows)
+
+ lulus | gagal | total 
+-------+-------+-------
+   146 |     0 |   146
+(1 row)
+

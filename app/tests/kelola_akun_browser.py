@@ -1,6 +1,14 @@
-import asyncio, re, sys
+"""Kelola akun: tambah TA, impor CSV, wajib buat PIN pribadi, kunci 5x salah, reset PIN, Reviewer hanya melihat.
+
+Cara pakai (Python 3 + Playwright: pip install playwright && playwright install chromium):
+  cd app && python3 build.py
+  python3 tests/kelola_akun_browser.py                          # versi simulasi (dist-vercel/index.html)
+  python3 tests/kelola_akun_browser.py http://127.0.0.1:8790/   # ke Postgres asli lewat server uji (database baru di-reset)
+Tangkapan layar disimpan di folder kerja saat ini.
+"""
+import asyncio, sys, re, sys
 from playwright.async_api import async_playwright
-URL = sys.argv[1] if len(sys.argv) > 1 else 'file:///home/claude/app/dist-vercel/index.html'
+URL = sys.argv[1] if len(sys.argv) > 1 else 'file://' + __import__('os').path.abspath(__import__('os').path.join(__import__('os').path.dirname(__file__), '..', 'dist-vercel', 'index.html'))
 res = []
 def ok(name, cond, info=''):
     res.append((name, bool(cond))); print(('LULUS ' if cond else 'GAGAL ') + name, info if not cond else '')

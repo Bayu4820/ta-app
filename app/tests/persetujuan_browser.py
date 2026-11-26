@@ -1,6 +1,14 @@
-import asyncio, sys
+"""Persetujuan klik client (TC-G1/G7/G8 versi baru) + layar login tanpa akun demo + akun reviewer.
+
+Cara pakai (Python 3 + Playwright: pip install playwright && playwright install chromium):
+  cd app && python3 build.py
+  python3 tests/persetujuan_browser.py                          # versi simulasi (dist-vercel/index.html)
+  python3 tests/persetujuan_browser.py http://127.0.0.1:8790/   # ke Postgres asli lewat server uji (database baru di-reset)
+Tangkapan layar disimpan di folder kerja saat ini.
+"""
+import asyncio, sys, sys
 from playwright.async_api import async_playwright
-URL = sys.argv[1] if len(sys.argv) > 1 else 'file:///home/claude/app/dist-vercel/index.html'
+URL = sys.argv[1] if len(sys.argv) > 1 else 'file://' + __import__('os').path.abspath(__import__('os').path.join(__import__('os').path.dirname(__file__), '..', 'dist-vercel', 'index.html'))
 res=[]
 def ok(n,c,i=''): res.append(bool(c)); print(('LULUS ' if c else 'GAGAL ')+n, '' if c else i)
 async def login(pg,u,p):
