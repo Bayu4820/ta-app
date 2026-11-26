@@ -1,0 +1,60 @@
+{
+  "name": "TA App — webhook ke DB PBC",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ta-app",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "a1f0c6d2-0001-4c5e-9b1a-000000000001",
+      "name": "Webhook TA App",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300],
+      "webhookId": "ta-app",
+      "credentials": {
+        "httpHeaderAuth": { "id": "GANTI", "name": "TA App API key (header X-TA-App-Key)" }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT api.handle($1::jsonb) AS res",
+        "options": {
+          "queryReplacement": "={{ JSON.stringify($json.body) }}"
+        }
+      },
+      "id": "a1f0c6d2-0002-4c5e-9b1a-000000000002",
+      "name": "Postgres api.handle",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [480, 300],
+      "credentials": {
+        "postgres": { "id": "GANTI", "name": "DB PBC (role n8n_ta)" }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.res }}",
+        "options": {
+          "responseCode": "={{ $json.res.ok ? 200 : ($json.res.code || 400) }}"
+        }
+      },
+      "id": "a1f0c6d2-0003-4c5e-9b1a-000000000003",
+      "name": "Balas ke tablet",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [720, 300]
+    }
+  ],
+  "connections": {
+    "Webhook TA App": { "main": [[{ "node": "Postgres api.handle", "type": "main", "index": 0 }]] },
+    "Postgres api.handle": { "main": [[{ "node": "Balas ke tablet", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1", "saveDataSuccessExecution": "none", "saveDataErrorExecution": "all" },
+  "pinData": {}
+}

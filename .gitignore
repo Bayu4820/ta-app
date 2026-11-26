@@ -1,0 +1,27 @@
+# hasil build (dibuat ulang dengan: cd app && python3 build.py)
+app/dist/
+app/dist-vercel/
+
+# dependensi & cache
+node_modules/
+__pycache__/
+*.pyc
+
+# rahasia & konfigurasi lokal — jangan pernah di-commit
+.env
+.env.*
+*.pem
+*.key
+*.pgpass
+backend/backups/
+
+# hasil uji & tangkapan layar lokal
+*.png
+!app/icons/*.png
+hasil_uji_*.txt
+
+# sistem operasi / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

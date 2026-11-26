@@ -1,0 +1,856 @@
+{
+ "challenges": [
+  {
+   "id": "C-01",
+   "name": "Komunikasi (Communication)",
+   "group": "Core",
+   "desc": "Challenge paling universal. Bukan soal \"kurang komunikasi\" secara literal — hampir semua organisasi berkomunikasi. Yang jadi masalah adalah komunikasi yang tidak sampai, tidak konsisten, atau tidak dua arah.",
+   "signals": [
+    "Tim kurang sinkron",
+    "Sering salah paham",
+    "Informasi dari atas tidak dipahami",
+    "Rapat sering, keputusan tidak konsisten dijalankan"
+   ],
+   "theme": "Dialog & pemahaman lintas perspektif",
+   "prompt": "Kapan terakhir kali tim Anda benar-benar saling mendengar — bukan hanya saling bicara?",
+   "examples": {
+    "Corporate": "Sales dan operasi saling menyalahkan soal target — padahal keduanya bekerja dengan informasi berbeda.",
+    "Family Business": "Pendiri dan penerus punya bahasa berbeda soal \"bagaimana bisnis seharusnya jalan\".",
+    "BUMN": "Komunikasi formal berjalan, informal terputus — staf lapangan tidak tahu kenapa kebijakan pusat berubah.",
+    "BUMD": "Manajemen dan serikat pekerja hanya berkomunikasi saat ada masalah.",
+    "Instansi": "Antar-bidang saling menunggu karena asumsi \"itu bukan tugas kami\".",
+    "Asosiasi": "Pengurus pusat dan daerah berkomunikasi satu arah.",
+    "Scale-up": "Tim baru dibentuk tiap kuartal — orang tidak tahu siapa harus dihubungi untuk apa.",
+    "Sales Org": "Tim lapangan dan kantor punya ritme berbeda — informasi sampai tapi tidak kembali jadi keputusan.",
+    "Distributor": "Principal kirim materi, distributor merasa tidak pernah ditanya soal kondisi pasar."
+   }
+  },
+  {
+   "id": "C-02",
+   "name": "Silo (Silo)",
+   "group": "Core",
+   "desc": "Departemen atau unit bekerja sebagai pulau-pulau terpisah. Bukan konflik terbuka — justru ketidaksadaran bahwa keputusan satu unit berdampak ke unit lain. Silo sering muncul sebagai efek samping dari pertumbuhan atau struktur KPI yang terlalu sempit.",
+   "signals": [
+    "Divisi kami jalan sendiri",
+    "Ada perebutan sumber daya antar departemen",
+    "Informasi tidak mengalir antar fungsi",
+    "KPI per unit tapi tidak ada KPI bersama"
+   ],
+   "theme": "Sistem berpikir & kesadaran interdependensi",
+   "prompt": "Di mana dalam organisasi Anda, keberhasilan satu tim justru menciptakan masalah untuk tim lain?",
+   "examples": {
+    "Corporate": "Marketing mengejar akuisisi, finance mengejar efisiensi — dua-duanya benar, tapi hasilnya saling membatalkan.",
+    "Family Business": "Divisi yang dipegang anggota keluarga berbeda berjalan seperti perusahaan terpisah.",
+    "BUMN": "Direktorat-direktorat punya agenda sendiri — sinkronisasi hanya di level direksi.",
+    "BUMD": "Unit operasional dan unit keuangan punya ritme kerja berbeda, saling menunggu.",
+    "Instansi": "Bidang-bidang bekerja berdasarkan tupoksi masing-masing, tanpa koordinasi lintas bidang.",
+    "Asosiasi": "Divisi anggota dan divisi program berjalan terpisah — anggota tidak merasakan manfaat sinergi.",
+    "Scale-up": "Tim produk, sales, dan customer success tumbuh otonom — mulai kehilangan bahasa bersama.",
+    "Sales Org": "Tim regional bersaing memperebutkan lead yang sama — bukan berbagi.",
+    "Distributor": "Principal, distributor, dan retailer punya sistem masing-masing — data tidak tersambung."
+   }
+  },
+  {
+   "id": "C-03",
+   "name": "Regenerasi (Regeneration)",
+   "group": "Core",
+   "desc": "Challenge khas organisasi yang bergantung pada figur atau generasi tertentu. Bukan sekadar \"suksesi\" — regenerasi mencakup transfer nilai, cara kerja, dan kepercayaan dari satu generasi ke generasi berikutnya. Yang gagal bukan karena tidak ada penerus, tapi karena penerus tidak siap atau pendahulu tidak rela melepas.",
+   "signals": [
+    "Generasi berikutnya",
+    "Figur kunci mendekati pensiun",
+    "Kalau Pak X tidak ada, kita bingung",
+    "Concern soal \"nilai-nilai akan hilang"
+   ],
+   "theme": "Transfer nilai & kepercayaan antar generasi",
+   "prompt": "Apa yang paling berharga dari generasi sebelumnya — dan bagaimana itu diteruskan tanpa harus meniru cara mereka?",
+   "examples": {
+    "Corporate": "CEO yang memimpin 20 tahun akan pensiun — penerus internal belum punya otoritas moral yang sama.",
+    "Family Business": "Pendiri ingin anaknya meneruskan, anaknya tidak yakin — bukan tidak mau, tapi tidak tahu bagaimana \"menjadi seperti ayahnya\".",
+    "BUMN": "Direksi berganti tiap periode politik — budaya tidak stabil karena setiap direksi baru membawa arah sendiri.",
+    "BUMD": "Pegawai senior mendominasi posisi kunci — generasi muda tidak punya ruang.",
+    "Instansi": "Rotasi jabatan mengikuti struktur birokrasi, bukan kesiapan kompetensi.",
+    "Asosiasi": "Kepengurusan berganti tiap periode, tapi \"cara lama\" tetap dipegang figur senior di belakang layar.",
+    "Scale-up": "Founder muda menjadi panutan — tim bergantung pada energinya, belum ada sistem untuk itu.",
+    "Sales Org": "Top performer mendominasi tim — ketika resign, seluruh tim kehilangan arah.",
+    "Distributor": "Distributor generasi pertama dengan jaringan kuat — anaknya tidak punya relasi yang sama."
+   }
+  },
+  {
+   "id": "C-04",
+   "name": "Strategi (Strategy)",
+   "group": "Core",
+   "desc": "Organisasi punya arah, tapi arah itu tidak diterjemahkan menjadi keputusan harian. Atau sebaliknya: banyak inisiatif berjalan, tapi tidak ada arah yang jelas. Challenge ini bukan soal \"tidak punya strategi\" — lebih sering soal strategi yang tidak hidup di operasional.",
+   "signals": [
+    "Kami tidak punya arah yang jelas",
+    "Terlalu banyak inisiatif berjalan bersamaan",
+    "Strategi bagus di dokumen, tidak di lapangan",
+    "Prioritas berubah tiap kuartal"
+   ],
+   "theme": "Berpikir strategis & prioritisasi",
+   "prompt": "Kalau organisasi Anda hanya bisa menyelesaikan tiga hal tahun ini, apa yang paling menentukan?",
+   "examples": {
+    "Corporate": "Dokumen strategi 5 tahun ada, tapi keputusan harian diambil berdasarkan tekanan kuartal.",
+    "Family Business": "Strategi bisnis keluarga belum dipisahkan dari preferensi personal pendiri.",
+    "BUMN": "Strategi mengikuti arahan Kementerian — fleksibilitas terbatas, tapi eksekusi tidak konsisten.",
+    "BUMD": "Perencanaan strategis formal ada, tapi tidak pernah menjadi dasar keputusan operasional.",
+    "Instansi": "Renstra disusun rapi, tapi eksekusi kembali ke pola tahunan.",
+    "Asosiasi": "Program kerja disusun kepengurusan — anggota tidak tahu strategi jangka panjang asosiasi.",
+    "Scale-up": "Fokus berpindah tiap kuartal mengikuti peluang yang muncul.",
+    "Sales Org": "Target ditetapkan, tapi strategi mencapainya tidak dibicarakan bersama.",
+    "Distributor": "Ekspansi terjadi berdasarkan peluang, bukan arah strategis yang disepakati."
+   }
+  },
+  {
+   "id": "C-05",
+   "name": "Budaya (Culture)",
+   "group": "Core",
+   "desc": "Budaya organisasi yang tidak lagi sesuai dengan ukuran, arah, atau generasi yang menjalankannya. Sering muncul sebagai gejala, bukan keluhan langsung — orang tidak bilang \"budaya kami bermasalah\", mereka bilang \"dulu lebih enak kerja di sini\".",
+   "signals": [
+    "Dulu lebih enak",
+    "Nilai-nilai di poster tidak tercermin di perilaku",
+    "Konflik antar generasi soal \"cara kami bekerja",
+    "Onboarding karyawan baru sulit menyerap budaya"
+   ],
+   "theme": "Kesadaran budaya & penyesuaian yang disengaja",
+   "prompt": "Budaya seperti apa yang sebenarnya berjalan di organisasi Anda — bukan yang tertulis di dinding?",
+   "examples": {
+    "Corporate": "Merger dua perusahaan dengan budaya berbeda — dua tahun berjalan, belum ada budaya gabungan.",
+    "Family Business": "Nilai keluarga kuat, tapi tidak semua karyawan non-keluarga merasa menjadi bagian.",
+    "BUMN": "Budaya birokratis kuat, tapi tuntutan kompetisi menuntut kecepatan yang berbeda.",
+    "BUMD": "Budaya \"yang penting aman\" menghambat inisiatif.",
+    "Instansi": "Budaya hierarkis membuat ide dari bawah tidak pernah muncul.",
+    "Asosiasi": "Budaya kepengurusan berganti tiap periode — tidak ada kesinambungan budaya.",
+    "Scale-up": "Budaya startup yang cair mulai berbenturan dengan kebutuhan struktur.",
+    "Sales Org": "Budaya \"yang penting closing\" mengorbankan kualitas hubungan jangka panjang.",
+    "Distributor": "Budaya \"principal vs distributor\" menghambat kolaborasi yang seharusnya sinergis."
+   }
+  },
+  {
+   "id": "C-06",
+   "name": "Engagement (Engagement)",
+   "group": "Core",
+   "desc": "Karyawan hadir, tapi tidak hadir sepenuhnya. Bukan soal \"tidak puas\" — lebih sering soal tidak ada koneksi emosional antara pekerjaan dan sesuatu yang lebih besar. Engagement rendah sering tampak sebagai kelelahan yang tidak diucapkan.",
+   "signals": [
+    "Tim kami lelah",
+    "Turnover meningkat tanpa alasan jelas",
+    "Inisiatif ekstra menurun",
+    "Rapat dihadiri, tapi tidak ada energi"
+   ],
+   "theme": "Koneksi personal dengan tujuan bersama",
+   "prompt": "Apa yang membuat tim Anda datang dengan energi — bukan hanya dengan kehadiran?",
+   "examples": {
+    "Corporate": "Karyawan bekerja sesuai KPI, tapi tidak ada rasa memiliki terhadap arah perusahaan.",
+    "Family Business": "Karyawan non-keluarga merasa tidak punya jalur pertumbuhan yang setara.",
+    "BUMN": "Pekerjaan dianggap rutinitas administratif, bukan kontribusi.",
+    "BUMD": "Karyawan hadir karena stabilitas, bukan karena tantangan.",
+    "Instansi": "ASN bekerja dengan disiplin tinggi, tapi tanpa inisiatif.",
+    "Asosiasi": "Pengurus bekerja sukarela — engagement bergantung pada figur pimpinan.",
+    "Scale-up": "Karyawan awal masih punya ownership, karyawan baru tidak.",
+    "Sales Org": "Insentif tinggi, tapi komitmen jangka panjang rendah.",
+    "Distributor": "Tim distributor loyal ke principal, bukan ke distributor itu sendiri."
+   }
+  },
+  {
+   "id": "C-07",
+   "name": "Leadership (Leadership)",
+   "group": "Core",
+   "desc": "Bukan soal \"tidak ada pemimpin\" — lebih sering soal pemimpin yang naik karena kompetensi teknis, bukan karena kesiapan memimpin. Atau pemimpin yang masih memimpin dengan cara yang bekerja di ukuran organisasi sebelumnya.",
+   "signals": [
+    "Atasan saya tidak mendengarkan",
+    "Keputusan menumpuk di satu orang",
+    "Pemimpin sibuk, tim menunggu",
+    "Manajer baru kesulitan transisi dari IC"
+   ],
+   "theme": "Kepemimpinan sebagai praktik yang dipelajari",
+   "prompt": "Pemimpin seperti apa yang dibutuhkan organisasi Anda sekarang — bukan yang dibutuhkan lima tahun lalu?",
+   "examples": {
+    "Corporate": "Manajer dipromosikan karena performa individual — belum pernah dilatih memimpin tim.",
+    "Family Business": "Kepemimpinan diwariskan berdasarkan garis keluarga, bukan kesiapan.",
+    "BUMN": "Kepemimpinan berganti tiap periode — tidak ada investasi pengembangan berkelanjutan.",
+    "BUMD": "Gaya kepemimpinan otoriter masih dominan, tidak sesuai dengan generasi muda.",
+    "Instansi": "Kepala bidang memimpin berdasarkan hierarki, bukan kolaborasi.",
+    "Asosiasi": "Ketua memimpin sebagai figur, bukan sebagai manajer.",
+    "Scale-up": "Founder-led, tapi belum ada lapisan manajerial menengah.",
+    "Sales Org": "Sales manager promosi dari top performer — tidak semua cocok jadi pemimpin.",
+    "Distributor": "Kepemimpinan berbasis relasi personal, sulit direplikasi ke tim yang lebih besar."
+   }
+  },
+  {
+   "id": "C-08",
+   "name": "Alignment (Alignment)",
+   "group": "Additional",
+   "desc": "Strategi bagus, tapi eksekusi tidak sinkron. Bukan soal komunikasi (C-01) atau silo (C-02) — alignment lebih ke arah: semua orang punya gambaran berbeda tentang apa yang paling penting. Setiap unit bergerak, tapi tidak ke arah yang sama.",
+   "signals": [
+    "Semua sibuk, tapi hasil tidak kelihatan",
+    "Prioritas berbeda antar divisi",
+    "Keputusan di satu unit membatalkan keputusan unit lain",
+    "Tidak ada ukuran keberhasilan bersama"
+   ],
+   "theme": "Menyelaraskan arah & prioritas",
+   "prompt": "Kalau lima orang di organisasi Anda ditanya \"apa prioritas utama tahun ini?\", apakah jawabannya sama?",
+   "examples": {
+    "Corporate": "Divisi punya KPI masing-masing — tercapai semua, tapi tujuan perusahaan tidak tercapai.",
+    "Family Business": "Anggota keluarga punya visi berbeda soal arah bisnis.",
+    "BUMN": "Unit kerja mengikuti KPI masing-masing tanpa menyelaraskan ke tujuan strategis.",
+    "BUMD": "Perencanaan strategis tidak diterjemahkan jadi prioritas unit.",
+    "Instansi": "Program kerja antar-bidang tidak saling memperkuat.",
+    "Asosiasi": "Pengurus pusat dan daerah punya agenda berbeda.",
+    "Scale-up": "Produk, sales, marketing punya roadmap masing-masing.",
+    "Sales Org": "Target individu tercapai, target tim tidak.",
+    "Distributor": "Principal punya target nasional, distributor punya target lokal — sering bertentangan."
+   }
+  },
+  {
+   "id": "C-09",
+   "name": "Trust (Trust)",
+   "group": "Additional",
+   "desc": "Kepercayaan yang terkikis — biasanya setelah krisis, perubahan besar, atau keputusan yang tidak dijelaskan. Bukan soal \"tidak saling percaya\" secara umum, tapi kepercayaan spesifik yang hilang di titik tertentu. Trust adalah fondasi dari hampir semua challenge lain.",
+   "signals": [
+    "Kami tidak tahu apa yang sebenarnya terjadi",
+    "Keputusan diambil tanpa penjelasan",
+    "Rumor lebih dipercaya daripada komunikasi resmi",
+    "Ada masa lalu yang tidak pernah dibicarakan"
+   ],
+   "theme": "Membangun kembali kepercayaan lewat transparansi",
+   "prompt": "Kepercayaan seperti apa yang paling rapuh di organisasi Anda — dan mengapa?",
+   "examples": {
+    "Corporate": "Restrukturisasi dilakukan tanpa komunikasi yang cukup — karyawan merasa tidak dipercaya.",
+    "Family Business": "Konflik keluarga yang tidak dibicarakan menciptakan ketidakpastian di karyawan.",
+    "BUMN": "Pergantian direksi membawa ketidakpastian — tim tidak tahu arah mana yang akan bertahan.",
+    "BUMD": "Keputusan manajemen dianggap tidak transparan.",
+    "Instansi": "Reformasi birokrasi dijalankan, tapi komunikasi ke staf tidak cukup.",
+    "Asosiasi": "Anggota merasa keputusan pengurus tidak selalu transparan.",
+    "Scale-up": "Pivot cepat tanpa penjelasan — karyawan merasa arah berubah tanpa alasan.",
+    "Sales Org": "Target diubah tanpa dialog — tim lapangan merasa tidak dihargai.",
+    "Distributor": "Principal berganti kebijakan — distributor merasa tidak dilibatkan."
+   }
+  },
+  {
+   "id": "C-10",
+   "name": "Change / Transformation (Change)",
+   "group": "Additional",
+   "desc": "Organisasi sedang atau akan mengalami perubahan besar — merger, transformasi digital, restrukturisasi, ekspansi. Bukan soal \"tidak mau berubah\", lebih sering soal perubahan yang tidak dikelola secara manusiawi. Resistensi biasanya gejala, bukan penyebab.",
+   "signals": [
+    "Kami sedang bertransformasi",
+    "Perubahan diumumkan, tapi tidak dijelaskan",
+    "Resistensi dari tim yang lebih senior",
+    "Inisiatif perubahan berjalan, tapi tidak ada yang berubah di lapangan"
+   ],
+   "theme": "Mengelola transisi secara manusiawi",
+   "prompt": "Apa yang paling ingin dipertahankan dari organisasi Anda saat berubah?",
+   "examples": {
+    "Corporate": "Transformasi digital dijalankan, tapi budaya kerja manual masih kuat.",
+    "Family Business": "Bisnis keluarga bertransisi dari founder-led ke sistem — konflik nilai tidak dihindari.",
+    "BUMN": "Transformasi dijalankan lewat kebijakan — tanpa dialog ke lini bawah.",
+    "BUMD": "Modernisasi sistem, tapi SDM tidak siap.",
+    "Instansi": "Reformasi birokrasi tanpa perubahan mentalitas.",
+    "Asosiasi": "Rebranding organisasi, tapi cara kerja tidak berubah.",
+    "Scale-up": "Pivot bisnis cepat — tim kehilangan sense of belonging.",
+    "Sales Org": "Perubahan skema insentif tanpa dialog.",
+    "Distributor": "Ekspansi ke wilayah baru — distributor lama merasa diabaikan."
+   }
+  },
+  {
+   "id": "C-11",
+   "name": "Accountability (Accountability)",
+   "group": "Additional",
+   "desc": "Tanggung jawab yang tidak jelas atau tidak dijalankan. Bukan soal \"tidak mau kerja\" — lebih sering soal tidak ada konsekuensi nyata, atau ada terlalu banyak pihak yang bisa disalahkan. Accountability adalah hasil dari sistem, bukan karakter individu.",
+   "signals": [
+    "Kalau ada masalah, semua menunjuk",
+    "Deadline sering lewat",
+    "Tidak ada konsekuensi untuk hasil buruk",
+    "Keputusan diambil lama karena takut salah"
+   ],
+   "theme": "Tanggung jawab pribadi dalam sistem bersama",
+   "prompt": "Ketika sesuatu gagal di organisasi Anda, siapa yang bertanggung jawab — dan apakah jawabannya jelas?",
+   "examples": {
+    "Corporate": "Proyek lintas departemen tanpa pemilik tunggal — ketika gagal, semua bersalah, tidak ada yang bertanggung jawab.",
+    "Family Business": "Konflik keluarga membuat sulit menetapkan akuntabilitas.",
+    "BUMN": "Akuntabilitas formal tinggi, tapi penghindaran risiko lebih kuat.",
+    "BUMD": "Kinerja tidak diukur jelas — sulit menetapkan konsekuensi.",
+    "Instansi": "Rantai keputusan panjang — sulit melacak siapa yang seharusnya memutuskan.",
+    "Asosiasi": "Pengurus sukarela — tidak ada mekanisme akuntabilitas yang mengikat.",
+    "Scale-up": "Cepat tumbuh — peran dan tanggung jawab tidak selalu jelas.",
+    "Sales Org": "Target tercapai atau tidak — tapi tidak ada refleksi atas proses.",
+    "Distributor": "Kinerja distributor tidak dipantau konsisten oleh principal."
+   }
+  },
+  {
+   "id": "C-12",
+   "name": "Talent / Retention (Talent)",
+   "group": "Additional",
+   "desc": "Kesulitan merekrut orang yang tepat, atau kehilangan orang yang sudah tepat. Bukan semata soal gaji — lebih sering soal jalur pertumbuhan yang tidak jelas, atau budaya yang membuat orang tidak betah meski kompensasi cukup.",
+   "signals": [
+    "Sulit cari orang bagus",
+    "Turnover tinggi di posisi kunci",
+    "Karyawan bagus keluar tanpa alasan jelas",
+    "Proses rekrutmen lama dan tidak efektif"
+   ],
+   "theme": "Pertumbuhan manusia sebagai prioritas",
+   "prompt": "Apa yang membuat orang hebat di organisasi Anda memilih untuk tetap tinggal?",
+   "examples": {
+    "Corporate": "Talenta muda keluar setelah 2–3 tahun karena jalur karier tidak jelas.",
+    "Family Business": "Talenta non-keluarga tidak melihat masa depan jangka panjang.",
+    "BUMN": "Formasi terbatas — talenta muda sulit masuk meski organisasi butuh.",
+    "BUMD": "Posisi kunci diisi berdasarkan senioritas, bukan kompetensi.",
+    "Instansi": "Rotasi mengikuti struktur, bukan pengembangan.",
+    "Asosiasi": "Pengurus berganti tiap periode — tidak ada pengembangan berkelanjutan.",
+    "Scale-up": "Karyawan awal keluar ketika perusahaan mulai terstruktur.",
+    "Sales Org": "Top performer resign — tidak ada sistem kaderisasi.",
+    "Distributor": "Tim sales distributor loyal ke principal, bisa dibajak kapan saja."
+   }
+  },
+  {
+   "id": "C-13",
+   "name": "Professionalization (Professionalization)",
+   "group": "Indonesia-specific",
+   "desc": "Khusus konteks Indonesia. Organisasi yang bertransisi dari berbasis hubungan personal ke sistem profesional. Sangat khas family business, tapi juga muncul di BUMD, asosiasi, dan organisasi yang tumbuh dari basis kekeluargaan. Bukan soal \"kurang profesional\" — soal transisi yang tidak mudah.",
+   "signals": [
+    "Kami mulai harus sistem",
+    "Keputusan berdasarkan kedekatan, bukan posisi",
+    "Tidak ada SOP yang jelas",
+    "Konflik antara \"tradisi\" dan \"sistem"
+   ],
+   "theme": "Membangun sistem tanpa kehilangan jiwa",
+   "prompt": "Apa yang membuat organisasi Anda bekerja selama ini — dan mana yang tidak bisa lagi diandalkan setelah tumbuh?",
+   "examples": {
+    "Corporate": "Perusahaan keluarga besar yang mulai mempekerjakan profesional dari luar — konflik budaya.",
+    "Family Business": "Bisnis yang tumbuh dari warung — struktur masih berdasarkan hubungan keluarga.",
+    "BUMN": "Reformasi profesional, tapi budaya \"hubungan baik\" masih kuat.",
+    "BUMD": "Sistem formal ada, tapi eksekusi tetap berdasarkan kedekatan.",
+    "Instansi": "Meritokrasi formal, tapi promosi sering berbasis kedekatan.",
+    "Asosiasi": "Pengurus dipilih berdasarkan popularitas, bukan kapasitas manajerial.",
+    "Scale-up": "Founder-led beralih ke manajer profesional — transisi tidak mudah.",
+    "Sales Org": "Sistem komisi transparan, tapi keputusan promosi masih personal.",
+    "Distributor": "Dari toko keluarga ke jaringan — sistem formal belum matang."
+   }
+  },
+  {
+   "id": "C-14",
+   "name": "Governance (Governance)",
+   "group": "Indonesia-specific",
+   "desc": "Struktur pengambilan keputusan dan pengawasan yang tidak jelas atau tidak berjalan. Kritis untuk BUMN, BUMD, instansi, asosiasi, dan family business besar. Bukan soal \"tidak ada aturan\" — lebih sering soal aturan ada, tapi tidak dijalankan konsisten, atau tidak ada mekanisme checks and balances yang nyata.",
+   "signals": [
+    "Tidak jelas siapa yang memutuskan",
+    "Konflik peran antara pemilik, dewan, dan manajemen",
+    "Rapat formal ada, tapi keputusan diambil di luar forum",
+    "Tidak ada pengawasan yang berjalan"
+   ],
+   "theme": "Struktur yang melindungi tujuan bersama",
+   "prompt": "Di mana keputusan penting sebenarnya diambil di organisasi Anda — apakah di ruang rapat resmi, atau di tempat lain?",
+   "examples": {
+    "Corporate": "Dewan komisaris formal ada, tapi keputusan strategis diambil oleh pemegang saham mayoritas tanpa dialog.",
+    "Family Business": "Peran pemilik, keluarga, dan manajemen tercampur — tidak ada garis yang jelas.",
+    "BUMN": "Governance formal kuat, tapi pengawasan eksekusi tidak selalu berjalan.",
+    "BUMD": "Kepala daerah, direksi, dan dewan pengawas punya peran yang sering tumpang tindih.",
+    "Instansi": "Struktur hierarkis jelas, tapi governance lintas bidang tidak jelas.",
+    "Asosiasi": "Kepengurusan formal ada, tapi keputusan strategis sering diambil di luar forum.",
+    "Scale-up": "Founder masih memegang keputusan strategis, dewan baru terbentuk, peran tidak jelas.",
+    "Sales Org": "Sistem governance informal — aturan berubah sesuai kebutuhan.",
+    "Distributor": "Hubungan principal-distributor diatur kontrak, tapi eksekusi sering di luar kontrak."
+   }
+  },
+  {
+   "id": "C-15",
+   "name": "Recognition & Motivation (Recognition)",
+   "group": "Additional",
+   "desc": "Berbeda dari challenge lain, yang dibawa client bukan masalah melainkan momen — keinginan menghargai pencapaian, menjaga loyalitas, dan memompa motivasi untuk periode berikutnya. Yang perlu digali bukan \"apa yang salah\", tetapi \"apa yang ingin dirayakan, dan mengapa itu penting bagi organisasi\". Challenge ini menampung pillar Incentive & Recognition (Corporate Journeys® v2.1).",
+   "signals": [
+    "Reward untuk top performer",
+    "Agen/dealer yang capai target",
+    "Incentive trip",
+    "Malam penghargaan",
+    "Kontes penjualan sudah berjalan"
+   ],
+   "theme": "Rasa dihargai & kebanggaan menjadi bagian",
+   "prompt": "Apa yang ingin peserta ceritakan kepada keluarganya sepulang dari perjalanan ini?",
+   "examples": {
+    "Corporate": "Karyawan berprestasi diberi pengalaman yang tidak bisa dibeli sendiri — bukan sekadar bonus.",
+    "Family Business": "Pemilik ingin menghargai karyawan lama yang ikut membangun usaha sejak awal.",
+    "BUMN": "Unit dengan kinerja terbaik diberi penghargaan yang tetap dapat dipertanggungjawabkan.",
+    "BUMD": "Direksi ingin menghargai cabang yang melampaui target tanpa terlihat sebagai foya-foya.",
+    "Instansi": "Pegawai teladan dihargai lewat kegiatan peningkatan kapasitas.",
+    "Asosiasi": "Anggota paling aktif diberi pengakuan di depan jaringannya.",
+    "Scale-up": "Tim inti yang melewati fase sulit dirayakan sebelum masuk fase pertumbuhan berikutnya.",
+    "Sales Org": "Agen/tenaga penjual pemenang kontes mendapat perjalanan sebagai simbol status.",
+    "Distributor": "Principal menghargai distributor dan toko terbaik untuk menjaga loyalitas jaringan."
+   }
+  }
+ ],
+ "archetypes": [
+  {
+   "id": "WJ",
+   "name": "Wellness Journey",
+   "desc": "Client yang mencari pemulihan — fisik, mental, atau spiritual. Bukan sekadar \"spa dan yoga\", tapi keinginan untuk melambat, bernapas, dan keluar dari ritme hidup yang melelahkan. Sering muncul dari kalangan profesional perkotaan yang sudah ke Bali beberapa kali dan ingin pengalaman yang berbeda dari liburan biasa.",
+   "signals": [
+    "Butuh istirahat",
+    "Ingin slowing down",
+    "Menyebut yoga, spa, healing, wellness",
+    "Lelah dengan pekerjaan",
+    "Ingin waktu untuk diri sendiri"
+   ],
+   "pillars": "Living Hinduism (ritual pembersihan), Sacred Landscape (tempat yang tenang), Island Ecology (hubungan dengan alam)",
+   "prompt": "Apa yang paling melelahkan dari hidup Anda saat ini — dan apa yang paling ingin Anda pulihkan?",
+   "nodes": [
+    "Sesi yoga pagi dengan view sawah atau laut",
+    "Melukat (ritual pembersihan air suci) di temple dengan pemandu spiritual",
+    "Spa tradisional Bali dengan pengrajin lokal",
+    "Jalan refleksi di hutan atau desa",
+    "Makan malam sehat berbasis bahan lokal"
+   ],
+   "combos": [
+    "CD",
+    "CJ",
+    "NA",
+    "RE",
+    "FD"
+   ]
+  },
+  {
+   "id": "CD",
+   "name": "Cultural Deep Dive",
+   "desc": "Client yang ingin masuk lebih dalam ke Bali — bukan versi turis, tapi kehidupan nyata. Ritual, seni, interaksi dengan pengrajin dan pemuka adat. Sering muncul dari returner yang sudah pernah melihat Ubud, Tanah Lot, dan Monkey Forest, dan ingin sesuatu yang lebih substansial.",
+   "signals": [
+    "Sudah pernah ke Bali tapi ingin lebih",
+    "Menyebut ritual, upacara, budaya",
+    "Ingin interaksi dengan orang lokal",
+    "Tertarik pada seni atau tradisi",
+    "Bosan dengan itinerary standar"
+   ],
+   "pillars": "Balinese Civilization (inti), Living Hinduism (ritual), Village Economy (pengrajin)",
+   "prompt": "Setelah semua yang pernah Anda lihat tentang Bali, apa yang masih membuat Anda penasaran?",
+   "nodes": [
+    "Menyaksikan upacara adat di desa dengan pemandu lokal",
+    "Workshop bersama pengrajin perak, kayu, atau batik",
+    "Menginap di desa adat dengan keluarga lokal",
+    "Diskusi dengan pemuka adat atau sejarawan Bali",
+    "Belajar tari atau gamelan dengan maestro"
+   ],
+   "combos": [
+    "WJ",
+    "CJ",
+    "RE",
+    "FD"
+   ]
+  },
+  {
+   "id": "NA",
+   "name": "Nature & Adventure",
+   "desc": "Client yang ingin keluar dari kenyamanan — trekking, diving, snorkeling, eksplorasi alam. Bukan hanya \"lihat pemandangan\", tapi masuk ke alam Bali yang lebih liar dan terjal. Sering muncul dari kelompok yang lebih muda atau individu yang aktif.",
+   "signals": [
+    "Ingin hiking",
+    "Menyebut diving, snorkeling, trekking",
+    "Tertarik pada alam",
+    "Tidak suka itinerary pasif",
+    "Mencari tantangan fisik"
+   ],
+   "pillars": "Island Ecology (inti), Sacred Landscape (gunung, laut, hutan)",
+   "prompt": "Seberapa jauh Anda ingin keluar dari zona nyaman — dan apa yang ingin Anda temukan di luar sana?",
+   "nodes": [
+    "Trekking sunrise ke Gunung Batur atau Gunung Agung",
+    "Diving di Amed, Menjangan, atau Nusa Penida",
+    "Snorkeling di terumbu karang dengan pemandu biologi laut",
+    "Kayaking di sungai atau laut",
+    "Camping di tepi danau atau pesisir"
+   ],
+   "combos": [
+    "WJ",
+    "CJ"
+   ]
+  },
+  {
+   "id": "RE",
+   "name": "Romantic & Milestone",
+   "desc": "Client yang merayakan sesuatu — honeymoon, anniversary, ulang tahun, atau momen penting lainnya. Bukan sekadar liburan romantis, tapi perjalanan yang menandai titik penting dalam hidup. Sering datang sebagai couple atau small group yang ingin privasi.",
+   "signals": [
+    "Honeymoon",
+    "Anniversary",
+    "Merayakan sesuatu",
+    "Ingin privasi",
+    "Mencari momen yang \"tidak akan terlupakan",
+    "Menyebut tanggal khusus"
+   ],
+   "pillars": "Sacred Landscape (tempat romantis), Living Hinduism (upacara pemberkatan jika relevan)",
+   "prompt": "Apa yang ingin Anda ingat dari perjalanan ini sepuluh tahun dari sekarang?",
+   "nodes": [
+    "Dinner privat di tepi pantai atau sawah",
+    "Upacara pemberkatan atau blessing dengan pemuka adat",
+    "Sunset cruise atau private villa dengan view",
+    "Sesi foto dengan fotografer lokal di lokasi tersembunyi",
+    "Surprise moment yang dikurasi (bukan template)"
+   ],
+   "combos": [
+    "WJ",
+    "CD"
+   ]
+  },
+  {
+   "id": "FD",
+   "name": "Family Discovery",
+   "desc": "Client yang bepergian bersama keluarga — termasuk anak-anak. Bukan sekadar \"family friendly\", tapi perjalanan yang memperkuat ikatan keluarga dan memberi anak-anak pengalaman bermakna tentang dunia. Sering muncul dari keluarga dengan anak usia sekolah atau remaja.",
+   "signals": [
+    "Bawa anak-anak",
+    "Family trip",
+    "Ingin aktivitas yang cocok untuk anak",
+    "Menyebut bonding",
+    "Menghindari aktivitas terlalu berat"
+   ],
+   "pillars": "Village Economy (interaksi dengan kehidupan lokal), Island Ecology (alam yang ramah anak), Balinese Civilization (pengenalan budaya)",
+   "prompt": "Apa yang ingin Anda tanamkan pada anak-anak Anda dari perjalanan ini — selain foto?",
+   "nodes": [
+    "Kelas memasak Bali bersama keluarga lokal",
+    "Kunjungan ke sawah dengan aktivitas tanam atau panen",
+    "Belajar membuat layangan atau kerajinan tradisional",
+    "Interaksi dengan hewan di sanctuary atau peternakan lokal",
+    "Cerita rakyat Bali dari pendongeng lokal"
+   ],
+   "combos": [
+    "CD",
+    "WJ"
+   ]
+  },
+  {
+   "id": "CJ",
+   "name": "Conscious Journey",
+   "desc": "Client yang peduli pada dampak perjalanan mereka — lingkungan, komunitas lokal, keberlanjutan. Bukan sekadar \"eco-friendly\", tapi keinginan untuk memberi lebih dari yang diambil. Sering muncul dari profesional yang sadar isu sosial-lingkungan, atau returner yang ingin \"membayar kembali\" ke Bali.",
+   "signals": [
+    "Ingin memberi dampak",
+    "Menyebut sustainability, komunitas lokal",
+    "Peduli lingkungan",
+    "Tertarik pada sosial impact",
+    "Menghindari wisata massal"
+   ],
+   "pillars": "Village Economy (inti — ekonomi desa), Island Ecology (inti — lingkungan), Balinese Civilization (menghormati budaya)",
+   "prompt": "Dampak seperti apa yang ingin Anda tinggalkan di Bali — bukan hanya kenangan yang Anda bawa pulang?",
+   "nodes": [
+    "Program penanaman mangrove atau terumbu karang",
+    "Kunjungan ke sekolah atau panti asuhan dengan kontribusi bermakna",
+    "Workshop dengan koperasi atau UMKM lokal",
+    "Volunteering di konservasi satwa atau lingkungan",
+    "Sesi dialog dengan aktivis sosial atau lingkungan Bali"
+   ],
+   "combos": [
+    "CD",
+    "NA",
+    "WJ"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "E-01",
+   "name": "Retret",
+   "desc": "Perjalanan spiritual komunitas Kristen (lintas denominasi) untuk menjauh dari rutinitas, mendalami iman, dan memperkuat ikatan jemaat. Biasanya 3–5 hari, dengan sesi renungan, doa bersama, dan aktivitas komunitas.",
+   "signals": [
+    "Retret",
+    "Renungan",
+    "Pendalaman iman",
+    "Komunitas gereja",
+    "Gembala/pastor sebagai decision maker"
+   ]
+  },
+  {
+   "id": "E-02",
+   "name": "Rekoleksi",
+   "desc": "Perjalanan refleksi komunitas Katolik — biasanya lebih pendek dari retret, fokus pada pembaruan batin dan sakramen. Sering diadakan oleh paroki, sekolah Katolik, atau komunitas basis.",
+   "signals": [
+    "Rekoleksi",
+    "Pembaruan batin",
+    "Paroki/komunitas Katolik",
+    "Pastor atau biarawan sebagai figur"
+   ]
+  },
+  {
+   "id": "E-03",
+   "name": "Ziarah / Wisata Iman",
+   "desc": "Perjalanan ke tempat-tempat yang dianggap suci atau bermakna secara spiritual. Bisa lintas agama — Katolik, Kristen, Hindu, Buddha, atau Muslim (dalam konteks wisata religi). Motivasi utamanya adalah menyentuh yang sakral, bukan rekreasi.",
+   "signals": [
+    "Ziarah",
+    "Wisata rohani",
+    "Wisata religi",
+    "Menyebut tempat-tempat suci",
+    "Ingin pengalaman spiritual"
+   ]
+  },
+  {
+   "id": "E-04",
+   "name": "Halal Bihalal",
+   "desc": "Pertemuan komunitas Muslim setelah Idul Fitri untuk saling memaafkan dan mempererat silaturahmi. Sering diadakan oleh komunitas pengajian, majelis taklim, atau organisasi Muslim. Bisa dalam bentuk gathering sehari atau trip beberapa hari.",
+   "signals": [
+    "Halal Bihalal",
+    "Silaturahmi",
+    "Komunitas Muslim",
+    "Setelah Lebaran",
+    "Pengajian/majelis"
+   ]
+  },
+  {
+   "id": "E-05",
+   "name": "Gathering & Reunion",
+   "desc": "Pertemuan kembali komunitas — bisa berupa gathering rutin (jemaat, paguyuban, komunitas hobi, kelompok basis) maupun reuni alumni (sekolah, kampus, kelompok angkatan). Fokusnya kebersamaan dan nostalgia, bukan acara formal — baik yang diselenggarakan tahunan/beberapa tahun sekali (gathering umum) maupun dalam siklus 5/10 tahunan (reuni alumni).",
+   "signals": [
+    "Gathering",
+    "Kumpul komunitas",
+    "Reuni",
+    "Alumni",
+    "Angkatan",
+    "Pertemuan rutin/siklus tahunan",
+    "Paguyuban/sekolah/kampus"
+   ]
+  },
+  {
+   "id": "E-06",
+   "name": "Arisan",
+   "desc": "Khas Indonesia. Kelompok arisan (biasanya ibu-ibu, tapi juga ada arisan bapak-bapak atau campuran) yang menggelar perjalanan bersama sebagai bagian dari kegiatan rutin mereka. Kombinasi sosial, rekreasi, dan kadang undian arisan itu sendiri.",
+   "signals": [
+    "Arisan",
+    "Kelompok ibu-ibu",
+    "Arisan akbar",
+    "Pertemuan rutin bulanan/tahunan",
+    "Sering dari komunitas komplek perumahan atau kelompok sosial"
+   ]
+  },
+  {
+   "id": "E-07",
+   "name": "Commemoration",
+   "desc": "Perayaan momen penting organisasi atau komunitas — HUT, anniversary, hari lahir (harlah), atau tonggak sejarah lainnya. Sering diselenggarakan oleh organisasi, komunitas, atau paguyuban yang ingin merayakan pencapaian atau memperingati sesuatu.",
+   "signals": [
+    "HUT",
+    "Anniversary",
+    "Harlah",
+    "Ulang tahun",
+    "Perayaan",
+    "Milad"
+   ]
+  },
+  {
+   "id": "E-08",
+   "name": "Outbound",
+   "desc": "Aktivitas fisik bersama di alam terbuka — games, tantangan, dan kegiatan kelompok yang dirancang untuk membangun kerja sama. Sering diadakan oleh komunitas pemuda, sekolah, atau organisasi dengan agenda rekreasi sekaligus bonding.",
+   "signals": [
+    "Outbound",
+    "Games",
+    "Team building",
+    "Aktivitas fisik",
+    "Komunitas pemuda"
+   ]
+  },
+  {
+   "id": "E-09",
+   "name": "Family Day",
+   "desc": "Perjalanan rekreasi keluarga besar — bisa keluarga inti, keluarga besar, atau komunitas keluarga. Fokus pada kebersamaan lintas generasi, aktivitas ramah anak, dan suasana santai.",
+   "signals": [
+    "Family day",
+    "Keluarga besar",
+    "Bawa anak-anak",
+    "Gathering keluarga",
+    "Liburan bersama keluarga"
+   ]
+  },
+  {
+   "id": "E-10",
+   "name": "Paguyuban Trip",
+   "desc": "Perjalanan komunitas berbasis asal daerah atau ikatan kedaerahan — paguyuban Jawa, Sunda, Batak, Minang, atau komunitas diaspora. Sering menjadi ajang mempererat identitas kedaerahan sambil menikmati destinasi.",
+   "signals": [
+    "Paguyuban",
+    "Komunitas [daerah]",
+    "Ikatan keluarga [daerah]",
+    "Kedaerahan"
+   ]
+  },
+  {
+   "id": "E-11",
+   "name": "Study Tour / Wisata Edukasi",
+   "desc": "Perjalanan yang punya komponen pembelajaran — sekolah, kampus, komunitas pendidikan, atau lembaga yang ingin memberikan pengalaman edukatif ke peserta. Bisa mencakup kunjungan ke institusi, workshop, atau observasi budaya.",
+   "signals": [
+    "Study tour",
+    "Wisata edukasi",
+    "Kunjungan belajar",
+    "Sekolah/kampus",
+    "Field trip"
+   ]
+  },
+  {
+   "id": "E-12",
+   "name": "Wisata Budaya",
+   "desc": "Perjalanan dengan fokus mengeksplorasi budaya — tari, musik, ritual, kerajinan, kuliner tradisional. Sering diadakan oleh komunitas yang menghargai budaya, klub seni, atau kelompok dengan minat khusus pada tradisi.",
+   "signals": [
+    "Wisata budaya",
+    "Cultural trip",
+    "Klub seni",
+    "Belajar budaya",
+    "Minat tradisi"
+   ]
+  }
+ ],
+ "programs": [
+  {
+   "id": "P-01",
+   "name": "Leadership Development",
+   "desc": "Program pengembangan kepemimpinan untuk manajer, calon pemimpin, atau tim leadership. Bisa berupa workshop, retreat, atau program berkelanjutan. Fokus pada pengembangan kapasitas memimpin.",
+   "signals": [
+    "Leadership program",
+    "Pengembangan pemimpin",
+    "Tim manajerial",
+    "Suksesi"
+   ],
+   "b1a": [
+    "C-07",
+    "C-11",
+    "C-12"
+   ],
+   "leader": "Executive coach, leadership trainer, praktisi dengan pengalaman manajerial."
+  },
+  {
+   "id": "P-02",
+   "name": "Team Building",
+   "desc": "Program membangun kerja sama tim — biasanya berbasis aktivitas, tantangan, atau pengalaman bersama. Fokus pada kolaborasi, komunikasi, dan kepercayaan antar anggota tim.",
+   "signals": [
+    "Team building",
+    "Kolaborasi",
+    "Sinkronisasi tim",
+    "Tim lintas fungsi"
+   ],
+   "b1a": [
+    "C-01",
+    "C-02",
+    "C-08"
+   ],
+   "leader": "Facilitator team building, trainer outbound, organizational development practitioner."
+  },
+  {
+   "id": "P-03",
+   "name": "Executive Coaching",
+   "desc": "Program coaching individual atau kelompok kecil untuk eksekutif dan senior leader. Fokus pada pengembangan diri, refleksi kepemimpinan, dan pengambilan keputusan strategis.",
+   "signals": [
+    "Executive coaching",
+    "Coaching",
+    "Level eksekutif",
+    "Pendampingan pimpinan"
+   ],
+   "b1a": [
+    "C-07",
+    "C-11",
+    "C-04"
+   ],
+   "leader": "Certified executive coach, psikolog organisasi, mantan eksekutif."
+  },
+  {
+   "id": "P-04",
+   "name": "Strategic Facilitation",
+   "desc": "Program fasilitasi untuk merumuskan atau menyelaraskan strategi organisasi — biasanya berupa strategic retreat, planning offsite, atau visioning session. Fokus pada pemikiran strategis dan penyelarasan arah.",
+   "signals": [
+    "Strategic retreat",
+    "Perencanaan strategis",
+    "Visioning",
+    "Level direksi"
+   ],
+   "b1a": [
+    "C-04",
+    "C-08",
+    "C-10"
+   ],
+   "leader": "Strategy facilitator, konsultan strategi, praktisi berpengalaman."
+  },
+  {
+   "id": "P-05",
+   "name": "Culture & Values",
+   "desc": "Program yang fokus pada budaya organisasi dan nilai-nilai — bisa berupa workshop, retreat, atau program berkelanjutan. Fokus pada kesadaran budaya dan penyelarasan perilaku dengan nilai.",
+   "signals": [
+    "Culture",
+    "Values",
+    "Budaya organisasi",
+    "Nilai-nilai",
+    "Transformasi budaya"
+   ],
+   "b1a": [
+    "C-05",
+    "C-13"
+   ],
+   "leader": "Culture consultant, OD practitioner, fasilitator nilai organisasi."
+  },
+  {
+   "id": "P-06",
+   "name": "Change Management",
+   "desc": "Program untuk membantu organisasi mengelola perubahan besar — merger, transformasi, restrukturisasi. Fokus pada memandu transisi secara manusiawi dan menjaga kepercayaan.",
+   "signals": [
+    "Change management",
+    "Transformasi",
+    "Transisi",
+    "Merger/restrukturisasi"
+   ],
+   "b1a": [
+    "C-10",
+    "C-09",
+    "C-01"
+   ],
+   "leader": "Change management consultant, organizational psychologist, praktisi transformasi."
+  },
+  {
+   "id": "P-07",
+   "name": "Communication Training",
+   "desc": "Program pengembangan keterampilan komunikasi — bisa untuk tim, manajer, atau seluruh organisasi. Fokus pada dialog, mendengar aktif, dan komunikasi lintas perspektif.",
+   "signals": [
+    "Communication training",
+    "Komunikasi",
+    "Dialog",
+    "Public speaking"
+   ],
+   "b1a": [
+    "C-01",
+    "C-02"
+   ],
+   "leader": "Communication trainer, coach komunikasi, praktisi dialog."
+  },
+  {
+   "id": "P-08",
+   "name": "Family Business Program",
+   "desc": "Program khusus untuk keluarga bisnis — mencakup suksesi, tata kelola keluarga, profesionalisasi, dan harmoni keluarga-bisnis. Sangat relevan di Indonesia.",
+   "signals": [
+    "Family business",
+    "Bisnis keluarga",
+    "Suksesi",
+    "Generasi penerus"
+   ],
+   "b1a": [
+    "C-03",
+    "C-13",
+    "C-14"
+   ],
+   "leader": "Family business advisor, konsultan keluarga bisnis, praktisi governance."
+  },
+  {
+   "id": "P-09",
+   "name": "Innovation & Creativity",
+   "desc": "Program untuk mendorong inovasi dan kreativitas tim — biasanya berupa design sprint, innovation workshop, atau creative retreat. Fokus pada menghasilkan ide atau solusi baru.",
+   "signals": [
+    "Innovation",
+    "Design thinking",
+    "Creative workshop",
+    "Ide baru"
+   ],
+   "b1a": [
+    "C-04",
+    "C-05",
+    "C-08"
+   ],
+   "leader": "Innovation facilitator, design thinking practitioner, creative consultant."
+  },
+  {
+   "id": "P-10",
+   "name": "Wellbeing at Work",
+   "desc": "Program untuk kesejahteraan karyawan — mengelola stres, mencegah burnout, memperkuat resiliensi. Fokus pada kesehatan mental dan keseimbangan kerja-hidup dalam konteks organisasi.",
+   "signals": [
+    "Wellbeing",
+    "Burnout",
+    "Kesehatan mental",
+    "Keseimbangan kerja"
+   ],
+   "b1a": [
+    "C-06",
+    "C-12"
+   ],
+   "leader": "Wellbeing consultant, psikolog organisasi, praktisi mindfulness."
+  }
+ ]
+}
