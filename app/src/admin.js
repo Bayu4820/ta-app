@@ -43,7 +43,7 @@ function adminSessions() {
   return h('div', null,
     h('div', { class: 'row', style: 'margin-bottom:12px' }, h('h2', { class: 'grow' }, 'Semua sesi discovery'), h('span', { class: 'small' }, `${rows.length} record aktif di DB · ${all.deletedByRequest.length} dihapus atas permintaan client`)),
     h('div', { class: 'scrollx' }, h('table', { class: 't' },
-      h('thead', null, h('tr', null, ['Session ID', 'Deal Name', 'TA', 'Deal Owner', 'Flow', 'Status', 'Versi', 'Disetujui', 'Dibuat'].map(x => h('th', null, x)))),
+      h('thead', null, h('tr', null, ['Session ID', 'Deal Name', 'TA', 'Deal Owner', 'Flow', 'Status', 'Versi', 'Penanda', 'Dibuat'].map(x => h('th', null, x)))),
       h('tbody', null, rows.map(r => {
         const a = Rules.activeVersion(r.versions) || r.versions[0], st = Rules.sessionState(r.session, r.versions);
         return h('tr', { class: 'click', onclick: () => { Admin.sel = r.session.id; render(); } },
