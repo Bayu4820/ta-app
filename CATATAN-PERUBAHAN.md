@@ -36,7 +36,8 @@ Dokumen 1 §2 mengizinkan jalur A untuk Review Kedua (tampilan dan alur, data fi
 **Hasil uji ringan (perbaikan 5): LULUS**
 - Jalur A, build review yang akan dipasang: **11/11** (`bukti-uji/uji_ringan_jalur_A.txt`).
 - Build tablet ke Postgres dengan PIN staging acak: **11/11**, PIN lama `1111` ditolak (401) (`bukti-uji/uji_ringan_build_tablet.txt`).
-- Tangkapan layar: `perbaikan5-1-layar-consent.png`, `perbaikan5-2-status-signed.png`.
-- **Di tablet: LULUS.** Langkah 1–10 diulang di Chrome Galaxy Tab A11+ pada alamat Vercel di atas (dilaporkan Bayu, 6 Des 2026).
+- Tangkapan layar: `perbaikan5-1-layar-consent.png`, `perbaikan5-2-status-signed.png` (dari uji otomatis di laptop, build review yang sama dengan yang di-upload).
+- **Di alamat Vercel: LULUS.** Langkah 1–10 diulang manual di Chrome **laptop** pada alamat Vercel di atas (Bayu, 6 Des 2026).
+- **Di Chrome tablet: belum diuji.** Syarat perbaikan 2 ("alamat bisa dibuka di Chrome tablet") belum dibuktikan di perangkat.
 
 **Uji regresi 0.6 (semua dari database kosong):** SQL C1 146/146 · E2E 31/31 · PWA 7/7 · browser 10/10, 16/16, 15/15, 27/27, 27/27.
