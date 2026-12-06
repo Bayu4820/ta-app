@@ -5,7 +5,7 @@
 Mengacu ke: *Dokumen 1 — Perbaikan TA App Sebelum Dipasang di Tablet, v1.0 (4 Des 2026)*.
 Zip: `ta-app-source-0.6-2026-12-06.zip` · repo: `Bayu4820/ta-app` (branch `main`).
 
-**Jalur : A (Vercel)** — alamat: `‹DIISI SETELAH UPLOAD ke vercel.com/drop›`
+**Jalur : A (Vercel)** — alamat: https://ta-app-review-vercel05122026.vercel.app/
 (file yang di-upload: `ta-app-review-vercel.zip` dari build prototipe-0.6). Alasan: VPS dengan HTTPS belum berdiri.
 Dokumen 1 §2 mengizinkan jalur A untuk Review Kedua (tampilan dan alur, data fiktif).
 
