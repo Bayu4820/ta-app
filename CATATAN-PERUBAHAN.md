@@ -38,6 +38,7 @@ Dokumen 1 §2 mengizinkan jalur A untuk Review Kedua (tampilan dan alur, data fi
 - Build tablet ke Postgres dengan PIN staging acak: **11/11**, PIN lama `1111` ditolak (401) (`bukti-uji/uji_ringan_build_tablet.txt`).
 - Tangkapan layar: `perbaikan5-1-layar-consent.png`, `perbaikan5-2-status-signed.png` (dari uji otomatis di laptop, build review yang sama dengan yang di-upload).
 - **Di alamat Vercel: LULUS.** Langkah 1–10 diulang manual di Chrome **laptop** pada alamat Vercel di atas (Bayu, 6 Des 2026).
+- **Jalur B di laptop: LULUS.** Build tablet (`ta-app.html`) → N8N lokal → Postgres, akun staging ber-PIN acak; diuji manual di Chrome laptop (Bayu, 6 Des 2026): PIN lama `1111` ditolak, PIN awal → wajib PIN pribadi (TA dan Owner), sesi Flow 3: FC ditolak saat 23/24 lalu diterima di 24/24, consent 3 pernyataan + retensi, OK aktif setelah 3 centang, Signed; konsol Owner menampilkan `CONSENT-v1.0` + waktu, audit log FC → SIGNED, semua permintaan `→ N8N 200`. Belum di VPS/HTTPS (TC-X2).
 - **Di Chrome tablet: belum diuji.** Syarat perbaikan 2 ("alamat bisa dibuka di Chrome tablet") belum dibuktikan di perangkat.
 
 **Uji regresi 0.6 (semua dari database kosong):** SQL C1 146/146 · E2E 31/31 · PWA 7/7 · browser 10/10, 16/16, 15/15, 27/27, 27/27.
