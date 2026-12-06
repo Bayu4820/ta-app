@@ -1,5 +1,5 @@
-# Kelola akun — app/tests/kelola_akun_browser.py — 2026-11-26T08:45Z
-# Build produksi lewat server uji → Postgres asli (database baru di-reset)
+# Kelola akun — app/tests/kelola_akun_browser.py — prototipe-0.6 — 2026-12-06T13:13Z
+# Build tablet → server uji → Postgres (reset_db --test)
 
 LULUS Tambah TA: PIN awal 6 angka tampil 
 LULUS ID disimpan huruf kecil 

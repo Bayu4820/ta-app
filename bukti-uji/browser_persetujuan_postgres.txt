@@ -1,5 +1,5 @@
-# Persetujuan klik client — app/tests/persetujuan_browser.py — 2026-11-26T08:44Z
-# Build produksi lewat server uji → Postgres asli (database baru di-reset)
+# Persetujuan klik client — app/tests/persetujuan_browser.py — prototipe-0.6 — 2026-12-06T13:12Z
+# Build tablet → server uji → Postgres (reset_db --test)
 
 LULUS Layar login tanpa akun demo/PIN 
 LULUS Ada sesi Final Candidate untuk diuji 

@@ -1,5 +1,5 @@
-# Uji ujung-ke-ujung (tablet → server uji → Postgres) — backend/tests/e2e_api.mjs — 2026-11-26T08:42Z
-# Build produksi app/dist/ta-app.html di Chromium (Playwright), database uji dibangun ulang dari nol
+# Uji ujung-ke-ujung — backend/tests/e2e_api.mjs — prototipe-0.6 — 2026-12-06T13:10Z
+# Build tablet app/dist/ta-app.html di Chromium, database uji reset_db --test
 
 LULUS Setup Tanpa API key: dialog pengaturan muncul 
 LULUS Setup Uji koneksi dengan key salah ditolak 
@@ -7,7 +7,7 @@ LULUS Setup Uji koneksi dengan key benar
 LULUS Prod Build produksi tanpa panel simulasi 
 LULUS TC-X1 PIN salah ditolak di layar 
 LULUS TC-X1 Login TA-1 lewat API 
-LULUS TC-X3 ID perangkat unik per tablet tercatat di server — TAB-1C23EB8C
+LULUS TC-X3 ID perangkat unik per tablet tercatat di server — TAB-C020B04A
 LULUS TC-S1 Auto-save tersinkron ke server — Tersinkron
 LULUS TC-F4 Isi di DB: ID library & U-2 dihitung server — {"c":"C-02","u2":"30%","fr":60}
 LULUS TC-S2 WiFi putus: data tersimpan lokal, status terlihat — Mencoba sync lagi (1)

@@ -1,5 +1,5 @@
-# Kelola akun — app/tests/kelola_akun_browser.py — 2026-11-26T08:44Z
-# Versi simulasi (dist-vercel/index.html), Chromium
+# Kelola akun — app/tests/kelola_akun_browser.py — prototipe-0.6 — 2026-12-06T13:12Z
+# Versi simulasi (dist-vercel/index.html)
 
 LULUS Tambah TA: PIN awal 6 angka tampil 
 LULUS ID disimpan huruf kecil 

@@ -1,4 +1,4 @@
-# TA App — source code (prototipe-0.5, 26 Nov 2026)
+# TA App — source code (prototipe-0.6, 6 Des 2026)
 
 Isi zip ini adalah source code lengkap. Tidak ada `node_modules`, `.env`, password, atau kunci akses sungguhan.
 Satu-satunya kunci yang tertulis adalah `kunci-uji`, kunci uji untuk laptop. Di VPS wajib diganti kunci acak panjang.
@@ -35,9 +35,9 @@ Butuh PostgreSQL 16+ dan Node.js 18+. Langkah Windows yang lengkap ada di `PANDU
 
 ```
 cd backend
-./tools/reset_db.sh pbc_staging                       # skema + data referensi + akun uji
+./tools/reset_db.sh pbc_staging --test                # MODE UJI: akun uji dengan PIN uji tetap
 psql -d pbc_staging -f tests/c1_tests.sql             # uji C1 → harus 0 gagal
-./tools/reset_db.sh pbc_staging                       # kosongkan lagi setelah uji
+./tools/reset_db.sh pbc_staging                       # bangun ulang: akun staging dengan PIN awal acak (tampil sekali)
 TA_APP_KEY=kunci-uji PGDATABASE=pbc_staging node tools/dev_gateway.mjs ../app/dist 8790
 ```
 
@@ -58,8 +58,8 @@ Untuk lewat N8N lokal: tambahkan `-N8nUrl http://localhost:5678/webhook/ta-app` 
 ## 3. VPS staging / produksi
 
 Ikuti `backend/DEPLOY.md`: Postgres, N8N, file app, nginx + HTTPS, backup, pemasangan di tablet.
-Di produksi **jangan** jalankan `05_staging_seed.sql`, karena file itu berisi akun uji dengan PIN mudah.
+**`05_staging_seed.sql` tidak pernah dijalankan di produksi**: file itu membuat akun uji staging. Mode uji (`reset_db -Test` / `--test`) hanya untuk uji otomatis di laptop, tidak pernah di staging yang dibuka lewat HTTPS.
 
 ## Akun uji (hanya database staging/laptop)
 
-Akun uji dibuat oleh `05_staging_seed.sql`. ID dan PIN-nya ada di `PANDUAN-COBA.md`, dan **tidak** ditampilkan di layar login.
+Akun uji dibuat oleh `05_staging_seed.sql` dengan **PIN awal acak** yang tampil sekali saat database dibangun ulang. **PIN dari Eksekutor**: tidak ditulis di dokumen, chat, atau repo, dan tidak ditampilkan di layar login. Daftar ID-nya ada di `PANDUAN-COBA.md`.

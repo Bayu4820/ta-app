@@ -1,0 +1,15 @@
+# Uji ringan perbaikan 5 — build TABLET (ta-app.html) → server uji → Postgres, akun staging dengan PIN awal ACAK (tidak dicetak); PIN lama 1111 → 401 (ditolak)
+
+LULUS langkah 1: alamat terbuka, Versi prototipe-0.6 (6 Des 2026) 
+LULUS langkah 2: login TA (buat PIN pribadi) 
+LULUS langkah 3: sesi DS-20261206-76F5 dibuat, Flow 3 
+LULUS langkah 5: FC ditolak saat Wajib kosong (Wajib 23/24) dan field ditunjukkan: ['f3_sinopsis'] 
+LULUS langkah 4: semua field Wajib terisi: Wajib 24/24 
+LULUS langkah 5: setelah lengkap → Final Candidate 
+LULUS langkah 7: tiga pernyataan persis CONSENT-v1.0 + baris retensi 2 tahun, OK belum aktif 
+LULUS langkah 8: OK aktif hanya setelah ketiganya dicentang [False, False, True] 
+LULUS langkah 9: status Signed 
+LULUS langkah 10: konsol Owner: versi consent + waktu persetujuan 
+LULUS langkah -: tidak ada error JavaScript 
+
+LULUS: 11/11 cek · http://127.0.0.1:8790/

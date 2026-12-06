@@ -3,10 +3,13 @@ import json, pathlib
 root = pathlib.Path(__file__).parent
 src = root / 'src'
 libs = json.loads((root / 'libs.json').read_text())
-order = ['config.js', 'util.js', 'rules.js', 'server.js', 'remote.js', 'tablet.js', 'ui.js', 'admin.js', 'main.js']
-js = "'use strict';\nconst LIBS = " + json.dumps(libs, ensure_ascii=False) + ";\n"
-for f in order:
-    js += f"\n/* ===== {f} ===== */\n" + (src / f).read_text().replace("'use strict';\n", '', 1)
+# sim_data.js (akun & PIN uji) hanya untuk build simulasi; build tablet memakai sim_data_prod.js (Dokumen 1, perbaikan 1).
+def bundle(sim_data):
+    order = ['config.js', sim_data, 'util.js', 'rules.js', 'server.js', 'remote.js', 'tablet.js', 'ui.js', 'admin.js', 'main.js']
+    out = "'use strict';\nconst LIBS = " + json.dumps(libs, ensure_ascii=False) + ";\n"
+    for f in order:
+        out += f"\n/* ===== {f} ===== */\n" + (src / f).read_text().replace("'use strict';\n", '', 1)
+    return out
 import sys
 PWA_HEAD = """<link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#0f6e66">
@@ -16,6 +19,7 @@ PWA_HEAD = """<link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 """
 def page(deploy, title):
+    js = bundle('sim_data_prod.js' if deploy and deploy.get('production') else 'sim_data.js')
     pre = "const TA_DEPLOY = " + json.dumps(deploy) + ";\n" if deploy else ""
     head = PWA_HEAD if deploy else ""
     return f"""<!DOCTYPE html>
@@ -68,6 +72,11 @@ manifest = {
 import subprocess
 subprocess.run([sys.executable, str(root / 'tools' / 'make_icons.py'), str(outdir / 'icons')], check=True)
 print('PWA: offlineShell =', OFFLINE_SHELL)
+_tablet = (outdir / 'ta-app.html').read_text()
+_bocor = [p for p in ('1111', '2222', '5555', '7777', '9999') if p in _tablet] + (['USERS_SEED berisi akun'] if "pin: '" in _tablet else [])
+if _bocor:
+    sys.exit('GAGAL: build tablet memuat PIN uji: ' + ', '.join(_bocor))
+print('Cek PIN uji di build tablet: bersih')
 for f in ('index.html', 'ta-app.html'):
     print(outdir / f, (outdir / f).stat().st_size // 1024, 'KB')
 # ---- paket review untuk Vercel Drop (simulasi saja, tanpa backend) ----

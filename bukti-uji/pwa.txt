@@ -1,4 +1,4 @@
-# Uji pemasangan PWA — backend/tests/pwa_check.mjs — 2026-11-26T08:43Z
+# Uji pemasangan PWA — backend/tests/pwa_check.mjs — prototipe-0.6
 
 LULUS Manifest terbaca tanpa error — []
 LULUS Chrome menganggap app bisa dipasang (installable) — []

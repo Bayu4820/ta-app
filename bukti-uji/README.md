@@ -1,4 +1,4 @@
-# Bukti uji — prototipe-0.5 (26 Nov 2026)
+# Bukti uji — prototipe-0.6 (6 Des 2026)
 
 Folder ini menyimpan hasil jalan semua uji otomatis. Isinya adalah bukti untuk kolom **"Bukti uji otomatis"**
 di lembar *Hasil Uji Mandiri C1 — TA App prototipe-0.5*.
@@ -17,6 +17,7 @@ Belum di VPS staging, belum di tablet sungguhan. Database uji dibangun ulang dar
 | | [`browser_kelola_akun_simulasi.txt`](browser_kelola_akun_simulasi.txt), [`browser_kelola_akun_postgres.txt`](browser_kelola_akun_postgres.txt) | Kelola akun (di luar C1) dan TC-P6 (Reviewer tanpa tombol ubah) |
 | | [`browser_reset_pin_draft_aman.txt`](browser_reset_pin_draft_aman.txt) | TC-X5: draft lokal yang belum sync tidak hilang |
 | **Cek audit log** | [`p9_audit_eksekutor.txt`](p9_audit_eksekutor.txt) | TC-P9: semua aksi Eksekutor tercatat di audit log |
+| Uji ringan Dokumen 1 perbaikan 5 | [`uji_ringan_jalur_A.txt`](uji_ringan_jalur_A.txt), [`uji_ringan_build_tablet.txt`](uji_ringan_build_tablet.txt) | 10 langkah satu sesi Flow 3 sampai OK, di build review (jalur A) dan build tablet dengan PIN staging acak |
 | (pemasangan app) | [`pwa.txt`](pwa.txt) | 7 cek PWA: manifest, ikon, service worker, tidak bisa dibuka tanpa internet (A2 §2.2) |
 
 ## Menjalankan ulang
@@ -25,8 +26,8 @@ Langkah lengkap ada di [`CARA-MENJALANKAN.md`](../CARA-MENJALANKAN.md). Ringkasn
 
 ```
 cd backend
-./tools/reset_db.sh pbc_staging && psql -d pbc_staging -f tests/c1_tests.sql      # SQL (Windows: tools\run_tests.ps1)
-./tools/reset_db.sh pbc_staging
+./tools/reset_db.sh pbc_staging --test && psql -d pbc_staging -f tests/c1_tests.sql   # SQL (Windows: tools\run_tests.ps1)
+./tools/reset_db.sh pbc_staging --test                                           # mode uji: PIN uji tetap
 TA_APP_KEY=kunci-uji PGDATABASE=pbc_staging node tools/dev_gateway.mjs ../app/dist 8790 &
 node tests/e2e_api.mjs http://127.0.0.1:8790 kunci-uji                              # E2E
 cd ../app && python3 build.py && python3 tests/c1_tambahan_browser.py               # browser (simulasi)

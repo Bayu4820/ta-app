@@ -108,7 +108,8 @@ function viewLogin() {
       ? h('button', { class: 'btn', onclick: installApp }, '⬇ Pasang TA App di tablet ini')
       : h('p', { class: 'small' }, 'Untuk memasang di layar utama: menu browser (⋮ / ⎙) → "Install app" atau "Add to Home Screen".')) : null,
     Server.remote ? h('div', { class: 'row' }, h('span', { class: 'small grow' }, 'Server: ' + (RemoteServer.config.endpoint || 'belum diatur') + ' · perangkat ' + t.deviceId),
-      h('button', { class: 'btn sm ghost', onclick: () => showSettings() }, 'Pengaturan server')) : null));
+      h('button', { class: 'btn sm ghost', onclick: () => showSettings() }, 'Pengaturan server')) : null,
+    h('p', { class: 'small', id: 'app-version', style: 'text-align:center;margin:4px 0 0' }, 'Versi ' + APP_VERSION)));
 }
 
 // ======================================================================
@@ -143,7 +144,7 @@ function viewChangePin() {
     known ? null : [h('label', { class: 'small', for: 'pin-old' }, forced ? 'PIN awal' : 'PIN lama'), oldIn],
     h('label', { class: 'small', for: 'pin-new' }, 'PIN baru (6 angka)'), newIn,
     h('label', { class: 'small', for: 'pin-rep' }, 'Ulangi PIN baru'), repIn,
-    h('p', { class: 'small' }, 'Jangan pakai angka sama semua (111111) atau berurutan (123456). Jangan beritahu PIN ke siapa pun, termasuk sesama TA.'),
+    h('p', { class: 'small' }, 'Jangan pakai angka sama semua (mis. 000000) atau berurutan (mis. 123456). Jangan beritahu PIN ke siapa pun, termasuk sesama TA.'),
     err, btn,
     forced ? h('button', { class: 'btn ghost', onclick: doLogout }, 'Logout') : h('button', { class: 'btn ghost', onclick: () => { UI.view = UI.back || { name: 'home' }; render(); } }, 'Batal')))];
 }

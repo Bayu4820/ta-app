@@ -1,5 +1,5 @@
-# Uji C1 (SQL) — backend/tests/c1_tests.sql — 2026-11-26T08:41Z
-# Postgres 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1), database uji pbc_staging (dibangun ulang dari nol)
+# Uji C1 (SQL) — backend/tests/c1_tests.sql — prototipe-0.6 — 2026-12-06T13:10Z
+# Postgres 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1), database uji dibangun ulang dari nol (reset_db --test)
 
  no  |   tc   | hasil |                                      cek                                       
 -----+--------+-------+--------------------------------------------------------------------------------

@@ -1,4 +1,4 @@
-# Panduan mencoba TA App v0.5
+# Panduan mencoba TA App v0.6
 
 Bagian A: laptop Windows dengan database sungguhan.
 Bagian B: VPS staging dengan HTTPS dan N8N sungguhan.
@@ -38,6 +38,7 @@ Semua data di sini adalah **data contoh fiktif**. Jangan masukkan data client ri
    ```
    - Di tengah output harus muncul baris `146 | 0 | 146` (146 lulus, 0 gagal).
    - Di akhir harus muncul `OK: pbc_staging siap`. Database sudah bersih dan siap dipakai.
+   - Tepat sebelum baris itu muncul tabel **PIN AWAL AKUN STAGING** (5 akun, PIN acak 6 angka). Simpan di password manager. PIN ini tampil sekali dan berganti setiap kali database dibangun ulang.
 
 ### A4. Jalankan app
 
@@ -49,13 +50,13 @@ Semua data di sini adalah **data contoh fiktif**. Jangan masukkan data client ri
    - Jika Windows Firewall bertanya, pilih **Allow** untuk jaringan *Private*.
 7. Buka **Chrome** → `http://127.0.0.1:8790/`.
 8. Dialog **Atur koneksi server** muncul. Isi API key `kunci-uji` → **Uji koneksi** (harus ✓) → **Simpan**.
-9. Login dengan ID `ta1` dan PIN `1111`, lalu coba alurnya:
+9. Login dengan ID `ta1` dan **PIN dari Eksekutor** (PIN awal acak yang tampil sekali di akhir langkah A3; saat login pertama, buat PIN pribadi). Lalu coba alurnya:
    - Buat sesi baru dan isi Flow 3.
    - Coba **Tandai Final Candidate** saat field Wajib masih kosong → app menolak dan menunjukkan field mana yang kosong.
    - Lengkapi, tandai Final Candidate, lalu **Minta persetujuan client** → centang ketiga pernyataan → **OK** → status **Signed**.
-   - Logout, lalu login `owner`/`9999`: buka konsol, catat permintaan privasi, beri approval.
-   - Logout, lalu login `bayu`/`5555`: eksekusi permintaan itu.
-   - Login `reviewer`/`7777`: semua terlihat, tanpa tombol ubah.
+   - Logout, lalu login `owner` (PIN dari Eksekutor): buka konsol, catat permintaan privasi, beri approval.
+   - Logout, lalu login `bayu` (PIN dari Eksekutor): eksekusi permintaan itu.
+   - Login `reviewer` (PIN dari Eksekutor): semua terlihat, tanpa tombol ubah.
 
 ### A5. Lihat isi database (cara paling mudah: pgAdmin)
 
@@ -175,15 +176,21 @@ Harus muncul `146 | 0 | 146`.
 3. **Akun Arruum diganti** akun `reviewer` (nama "Owner (Reviewer)", hanya melihat).
 4. Mengganti teks consent tanpa ubah kode: lihat `backend/README.md` → *Teks consent*.
 
-### Akun uji (hanya database staging/laptop — tidak tampil di layar login)
+### Akun uji staging (tidak tampil di layar login)
 
-| Peran | ID | PIN |
-|---|---|---|
-| Travel Advisor | `ta1` | `1111` |
-| Travel Advisor | `ta2` | `2222` |
-| Owner | `owner` | `9999` |
-| Eksekutor | `bayu` | `5555` |
-| Owner (Reviewer) | `reviewer` | `7777` |
+| Peran | ID |
+|---|---|
+| Travel Advisor | `ta1`, `ta2` |
+| Owner | `owner` |
+| Eksekutor | `bayu` |
+| Owner (Reviewer) | `reviewer` |
+
+**PIN: dari Eksekutor.** Setiap kali database dibangun ulang (`reset_db` / akhir `run_tests`), kelima akun mendapat
+**PIN awal acak 6 angka** yang tampil **sekali** di layar. Eksekutor menyimpannya di password manager, lalu
+memberikannya langsung ke orang yang memakai akun itu. Saat login pertama, setiap akun wajib membuat PIN pribadi.
+**Jangan menulis PIN di chat, dokumen, atau repo** (Dokumen 1 Perbaikan, perbaikan 1).
+
+Uji otomatis (C1, E2E, browser) memakai PIN uji tetap lewat **mode uji** (`reset_db -Test`), hanya di laptop.
 
 ### A11. Kelola akun TA (baru di v0.4)
 
@@ -191,7 +198,7 @@ Harus muncul `146 | 0 | 146`.
 Jalankan langkah A3 (`tools\run_tests.ps1`). Data uji lama di database ikut terhapus; akun uji `ta1`, `owner`, dll. dibuat ulang.
 N8N tidak perlu diubah.
 
-1. Login `owner` / `9999` → tab **Kelola akun**.
+1. Login `owner` (PIN dari Eksekutor) → tab **Kelola akun**.
 2. **+ Tambah TA** → isi ID (mis. `ta-putu`) dan nama → **Buat akun**.
    PIN awal 6 angka tampil **sekali**. Catat, lalu **Sudah dicatat, tutup**.
 3. **Impor CSV…** → **Unduh contoh CSV** untuk melihat formatnya (kolom `ID,Nama`), atau tempel isinya.

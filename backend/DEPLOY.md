@@ -62,7 +62,7 @@ Catatan untuk Ubuntu:
 Untuk **produksi** nanti:
 
 - Pakai nama DB lain (mis. `pbc`).
-- **Jangan** jalankan `05_staging_seed.sql`. Akun Owner/Eksekutor/Reviewer dibuat via SQL (README → Aturan akun); akun TA dari konsol → **Kelola akun** (tambah / impor CSV).
+- **`05_staging_seed.sql` TIDAK PERNAH dijalankan di produksi** (akun uji staging). Di staging juga **jangan** pakai mode uji `--test`: mode itu memberi PIN uji tetap. Akun Owner/Eksekutor/Reviewer dibuat via SQL (README → Aturan akun); akun TA dari konsol → **Kelola akun** (tambah / impor CSV).
 
 ### 2. N8N
 
@@ -165,7 +165,7 @@ sudo crontab -u postgres -e
    Ikon **TA App** muncul di layar utama dan app terbuka layar penuh.
    Pembaruan app otomatis diterima tanpa pasang ulang.
 3. Dialog *Atur koneksi server* muncul. Isi API key → **Uji koneksi** → **Simpan**.
-4. Login dengan ID + PIN TA. Di staging: `ta1`/`1111`, `ta2`/`2222`, `owner`/`9999`, `bayu`/`5555`, `reviewer`/`7777`.
+4. Login dengan ID + PIN TA. Di staging: PIN dari Eksekutor (PIN awal acak yang tampil sekali saat `reset_db.sh` dijalankan). Saat login pertama, buat PIN pribadi.
 
 Setiap tablet otomatis mendapat ID perangkat unik (`TAB-xxxxxxxx`), terlihat di pojok atas dan di audit log.
 

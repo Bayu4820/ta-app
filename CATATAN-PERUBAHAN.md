@@ -1,0 +1,42 @@
+# Catatan perubahan — TA App
+
+## Versi : prototipe-0.6 (6 Des 2026)
+
+Mengacu ke: *Dokumen 1 — Perbaikan TA App Sebelum Dipasang di Tablet, v1.0 (4 Des 2026)*.
+Zip: `ta-app-source-0.6-2026-12-06.zip` · repo: `Bayu4820/ta-app` (branch `main`).
+
+**Jalur : A (Vercel)** — alamat: `‹DIISI SETELAH UPLOAD ke vercel.com/drop›`
+(file yang di-upload: `ta-app-review-vercel.zip` dari build prototipe-0.6). Alasan: VPS dengan HTTPS belum berdiri.
+Dokumen 1 §2 mengizinkan jalur A untuk Review Kedua (tampilan dan alur, data fiktif).
+
+**Batasan jalur A (yang tidak ada di jalur ini):**
+- Server disimulasikan di browser. Tidak tersambung ke N8N maupun Postgres. Pesan app seperti
+  "dikirim ke DB PBC via N8N" juga hanya simulasi.
+- Data tersimpan di tablet itu saja dan hilang bila data browser dihapus. Tidak ada backup.
+- Hanya pintasan di layar utama, bukan aplikasi terpasang penuh (tanpa manifest dan service worker).
+- Akun uji simulasi (dengan PIN uji) memang ada di build review. Ini sengaja, sesuai perbaikan 1 langkah 1.
+  Build tablet (`ta-app.html`) bersih.
+- Tidak bisa menguji TC-X2 (HTTPS ke server) dan TC-A8 (backup). Keduanya menunggu jalur B (VPS).
+
+**Yang diubah dari 0.5:**
+- `app/src/sim_data.js` (baru), `sim_data_prod.js` (baru), `config.js`, `main.js`: akun dan PIN uji serta teks "Tentang prototipe" dipindah ke `sim_data.js`, yang hanya masuk build simulasi/review. Build tablet memakai `sim_data_prod.js` (kosong). *Perbaikan 1.*
+- `app/build.py`: bundle per jenis build, dan build **gagal** bila `ta-app.html` memuat 1111/2222/5555/7777/9999 atau akun ber-PIN. *Perbaikan 1.*
+- `app/src/ui.js`: contoh PIN di layar ganti PIN diubah dari "111111" ke "000000", supaya pencarian "1111" bersih. *Perbaikan 1.* Ditambah baris kecil "Versi …" di kaki layar login. *Perbaikan 3.*
+- `backend/sql/05_staging_seed.sql`: PIN awal acak via `ta.gen_pin()`, tampil sekali, dan wajib membuat PIN pribadi saat login pertama. PIN lama ditolak. Ditambah peringatan "tidak pernah dijalankan di produksi". *Perbaikan 1.*
+- `backend/tests/test_pins.sql` (baru) dan mode uji `reset_db -Test`/`--test` (dipakai `run_tests.ps1`). **Di luar teks Dokumen 1, alasannya:** tanpa ini uji otomatis C1/E2E/browser tidak bisa login setelah PIN staging menjadi acak. Mode uji hanya untuk laptop, tidak pernah di staging/produksi.
+- `PANDUAN-COBA.md`, `CARA-MENJALANKAN.md`, `backend/DEPLOY.md`, `bukti-uji/README.md`: PIN uji dihapus dan diganti "PIN dari Eksekutor", ditambah peringatan seed dan mode uji. *Perbaikan 1.*
+- `app/src/config.js`: `APP_VERSION` = prototipe-0.6 (6 Des 2026). *Perbaikan 3.*
+- `app/tests/uji_ringan_perbaikan5.py` (baru) dan `bukti-uji/*` dijalankan ulang untuk 0.6. *Perbaikan 5.*
+- `CATATAN-PERUBAHAN.md` (baru). *Perbaikan 4.*
+
+**Yang sengaja tidak diubah:**
+- CONSENT-v1.0, daftar field B1 v0.8, nilai dropdown (keputusan Owner #3: nilai sementara untuk Review Kedua).
+- Skema dan API database (`01`–`04`), alur app, tampilan selain baris versi di layar login. Tidak ada fitur baru.
+
+**Hasil uji ringan (perbaikan 5): LULUS**
+- Jalur A, build review yang akan dipasang: **11/11** (`bukti-uji/uji_ringan_jalur_A.txt`).
+- Build tablet ke Postgres dengan PIN staging acak: **11/11**, PIN lama `1111` ditolak (401) (`bukti-uji/uji_ringan_build_tablet.txt`).
+- Tangkapan layar: `perbaikan5-1-layar-consent.png`, `perbaikan5-2-status-signed.png`.
+- Uji di laptop. Setelah upload, langkah 1–10 perlu diulang sekali di **alamat Vercel lewat Chrome tablet**.
+
+**Uji regresi 0.6 (semua dari database kosong):** SQL C1 146/146 · E2E 31/31 · PWA 7/7 · browser 10/10, 16/16, 15/15, 27/27, 27/27.

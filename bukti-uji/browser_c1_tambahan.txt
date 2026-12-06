@@ -1,5 +1,5 @@
-# Cek C1 tambahan di browser — app/tests/c1_tambahan_browser.py — 2026-11-26T08:43Z
-# Versi simulasi (dist-vercel/index.html), Chromium
+# Cek C1 tambahan — app/tests/c1_tambahan_browser.py — prototipe-0.6 — 2026-12-06T13:11Z
+# Versi simulasi (dist-vercel/index.html)
 
 LULUS TC-F9 Pilih Flow 3 → helper Aturan Routing B1 §7.2 muncul 
 LULUS TC-F9 Hanya extension Flow 3 yang aktif di menu 

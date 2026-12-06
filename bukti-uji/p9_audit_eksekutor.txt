@@ -1,15 +1,15 @@
-# TC-P9 — setiap aksi Eksekutor (bayu) tercatat di audit log — query setelah uji C1 SQL
+# TC-P9 — setiap aksi Eksekutor (bayu) tercatat di audit log — prototipe-0.6
 
-                aksi                | jumlah |            pertama            |           terakhir            
-------------------------------------+--------+-------------------------------+-------------------------------
- AKUN_DIBUAT                        |      1 | 2026-11-26 08:41:52.992492+00 | 2026-11-26 08:41:52.992492+00
- DITOLAK                            |      7 | 2026-11-26 08:41:52.935408+00 | 2026-11-26 08:41:53.099917+00
- LOGIN                              |      1 | 2026-11-26 08:41:52.839726+00 | 2026-11-26 08:41:52.839726+00
- PIN_DIRESET                        |      1 | 2026-11-26 08:41:53.093388+00 | 2026-11-26 08:41:53.093388+00
- PRIVASI_APPROVAL                   |      1 | 2026-11-26 08:41:52.943217+00 | 2026-11-26 08:41:52.943217+00
- PRIVASI_HARD_DELETE_DATA_PRIBADI   |      1 | 2026-11-26 08:41:52.937808+00 | 2026-11-26 08:41:52.937808+00
- PRIVASI_HARD_DELETE_SELURUH_RECORD |      1 | 2026-11-26 08:41:52.944204+00 | 2026-11-26 08:41:52.944204+00
- PRIVASI_PERMINTAAN_DICATAT         |      1 | 2026-11-26 08:41:52.934452+00 | 2026-11-26 08:41:52.934452+00
+                aksi                | jumlah 
+------------------------------------+--------
+ AKUN_DIBUAT                        |      1
+ DITOLAK                            |      7
+ LOGIN                              |      1
+ PIN_DIRESET                        |      1
+ PRIVASI_APPROVAL                   |      1
+ PRIVASI_HARD_DELETE_DATA_PRIBADI   |      1
+ PRIVASI_HARD_DELETE_SELURUH_RECORD |      1
+ PRIVASI_PERMINTAAN_DICATAT         |      1
 (8 rows)
 
  eksekusi_privasi_oleh_bayu | tercatat_di_audit 

@@ -6,7 +6,7 @@
    ===================================================================== */
 'use strict';
 
-const APP_VERSION = 'prototipe-0.5 (26 Nov 2026)';
+const APP_VERSION = 'prototipe-0.6 (6 Des 2026)';
 
 // Konfigurasi build. Build staging/produksi menyuntikkan TA_DEPLOY (lihat build.py):
 //   production: true  → tanpa panel simulasi, selalu memakai API sungguhan, ID perangkat unik
@@ -14,14 +14,7 @@ const APP_VERSION = 'prototipe-0.5 (26 Nov 2026)';
 // review: true → build untuk review publik (mis. Vercel): selalu simulasi, tanpa pilihan server API.
 const DEPLOY = Object.assign({ production: false, review: false, endpoint: '', offlineShell: false }, typeof TA_DEPLOY !== 'undefined' ? TA_DEPLOY : {});
 
-// Akun uji (C1 Section 3): dua TA, Owner, Eksekutor, Reviewer. Data fiktif.
-const USERS_SEED = [
-  { id: 'ta1', name: 'Made Wirawan (TA-1)', role: 'TA', pin: '1111' },
-  { id: 'ta2', name: 'Komang Sari (TA-2)', role: 'TA', pin: '2222' },
-  { id: 'owner', name: 'Owner', role: 'OWNER', pin: '9999' },
-  { id: 'bayu', name: 'Bayu (Eksekutor)', role: 'EKSEKUTOR', pin: '5555' },
-  { id: 'reviewer', name: 'Owner (Reviewer)', role: 'REVIEWER', pin: '7777' },
-];
+// Akun uji simulasi ada di sim_data.js (hanya build prototipe & review). Build tablet tidak memuatnya.
 const ROLE_LABEL = { TA: 'Travel Advisor', OWNER: 'Owner', EKSEKUTOR: 'Eksekutor', REVIEWER: 'Reviewer' };
 
 const STATE = { DRAFT: 'Draft', FC: 'Final Candidate', SIGNED: 'Signed', SUPERSEDED: 'Superseded' };
