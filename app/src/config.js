@@ -6,7 +6,7 @@
    ===================================================================== */
 'use strict';
 
-const APP_VERSION = 'prototipe-0.6 (6 Des 2026)';
+const APP_VERSION = 'prototipe-0.6.1 (8 Des 2026)';
 
 // Konfigurasi build. Build staging/produksi menyuntikkan TA_DEPLOY (lihat build.py):
 //   production: true  → tanpa panel simulasi, selalu memakai API sungguhan, ID perangkat unik

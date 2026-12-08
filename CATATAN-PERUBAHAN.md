@@ -1,5 +1,21 @@
 # Catatan perubahan — TA App
 
+## Versi : prototipe-0.6.1 (8 Des 2026)
+
+Mengacu ke: *Dokumen 2 — Pemasangan di Galaxy Tab A11+ dan Pengiriman, v1.0 (4 Des 2026)*.
+
+**Yang diubah dari 0.6:**
+- `app/src/main.js`: `render()` tidak lagi error bila event pemasangan PWA (`beforeinstallprompt`) datang sebelum app selesai dimuat.
+  Ditemukan saat uji pasang di Galaxy Tab A11+ lewat USB (`localhost`): Console menampilkan
+  *Cannot read properties of null (reading 'st')* dan app tertahan di layar pembuka. Uji regresi: `app/tests/pwa_event_awal.mjs`.
+- `app/src/main.js`: app meminta penyimpanan permanen dengan `navigator.storage.persist()`. *Dokumen 2 §6 butir 2.*
+  Cek di tablet lewat chrome://inspect: `await navigator.storage.persisted()` harus `true`.
+- `app/src/config.js`: `APP_VERSION` = prototipe-0.6.1 (8 Des 2026).
+
+**Hasil uji 0.6.1 (laptop/sandbox):** SQL C1 146/146, E2E 31/31, PWA 7/7, browser 10/10, 16/16, 27/27, reset-PIN draf aman lulus, `pwa_event_awal` lulus.
+Belum diuji ulang di tablet. Pemasangan penuh sesuai Dokumen 2 §5 tetap menunggu VPS dengan HTTPS.
+
+
 ## Versi : prototipe-0.6 (6 Des 2026)
 
 Mengacu ke: *Dokumen 1 — Perbaikan TA App Sebelum Dipasang di Tablet, v1.0 (4 Des 2026)*.
