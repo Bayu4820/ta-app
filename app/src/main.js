@@ -28,10 +28,6 @@ function setupPwa() {
   if (!DEPLOY.production) return;
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; if (!UI.tablet || !UI.tablet.st.auth) render(); });
   window.addEventListener('appinstalled', () => { installPrompt = null; toast('TA App terpasang di tablet ini.', 'ok'); render(); });
-  // Dokumen 2 §6.2: minta penyimpanan permanen supaya Android tidak membuang draft saat penyimpanan menipis
-  if (navigator.storage && navigator.storage.persist)
-    navigator.storage.persisted().then(p => p || navigator.storage.persist())
-      .then(p => console.info('Penyimpanan permanen: ' + p)).catch(() => {});
   if ('serviceWorker' in navigator && window.isSecureContext)
     navigator.serviceWorker.register('/sw.js').catch(e => console.warn('service worker gagal didaftarkan', e));
 }
@@ -67,7 +63,6 @@ async function boot() {
 }
 
 function render() {
-  if (!UI.tablet) return;   // 0.6.1: event PWA (beforeinstallprompt) bisa datang sebelum boot selesai
   const root = document.getElementById('app');
   const t = UI.tablet, a = t.st.auth;
   let screen;
